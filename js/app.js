@@ -3,7 +3,7 @@
    Tape Player, Ambient Audio & ?customize=1 Editor
    ========================================================================= */
 (function () {
-  const ROMANS = ["I", "II", "III", "IV", "V"];
+  const PAGE_NAMES = ["cover", "notes", "memories", "flowers", "today"];
   const scenes = Array.from(document.querySelectorAll(".scene"));
   const reelNav = document.getElementById("reel-index");
   const bottomBar = document.getElementById("bottombar");
@@ -18,8 +18,8 @@
     const b = document.createElement("button");
     b.type = "button";
     b.className = "reel-link" + (idx === 0 ? " active" : "");
-    b.textContent = ROMANS[idx] || String(idx + 1);
-    b.setAttribute("aria-label", `Reel ${ROMANS[idx] || idx + 1}`);
+    b.textContent = PAGE_NAMES[idx] || String(idx + 1);
+    b.setAttribute("aria-label", `Go to ${PAGE_NAMES[idx] || idx + 1}`);
     b.addEventListener("click", () => goTo(idx));
     reelNav.appendChild(b);
     return b;
@@ -34,7 +34,7 @@
     bottomBar.classList.toggle("hidden", idx === 0);
     navPrev.disabled = idx === 0;
     navNext.disabled = idx === scenes.length - 1;
-    navNext.textContent = idx === scenes.length - 2 ? "end slate →" : "next →";
+    navNext.textContent = idx === scenes.length - 2 ? "for today →" : "next →";
 
     if (window.VoidScene) window.VoidScene.setActive(idx === 2);
     if (window.BloomScene) window.BloomScene.setActive(idx === 3);
@@ -64,8 +64,8 @@
 
   function hydrate() {
     const c = window.SITE_CONFIG;
-    document.title = c.recipientName || "Harnoor Kaur";
-    document.getElementById("brand-mark").textContent = (c.recipientName || "HARNOOR KAUR").toUpperCase();
+    document.title = `for ${(c.recipientName || "harnoor").split(" ")[0].toLowerCase()}`;
+    document.getElementById("brand-mark").textContent = `for ${(c.recipientName || "harnoor").split(" ")[0].toLowerCase()}`;
 
     // Intro title (italicize last word for editorial typography)
     const parts = (c.recipientName || "Harnoor Kaur").trim().split(/\s+/);
@@ -88,7 +88,7 @@
 
       const meta = document.createElement("div");
       meta.className = "note-meta";
-      meta.innerHTML = `<span class="micro-label warm">NOTE ${n.index}</span><span class="micro-label">${n.label || ""}</span>`;
+      meta.innerHTML = `<span class="micro-label warm">${n.label || ""}</span>`;
 
       const body = document.createElement("div");
       const p = document.createElement("p");
@@ -138,7 +138,7 @@
 
     // Closing Scene
     const cl = c.closingScene;
-    document.getElementById("final-label").textContent = `V / ${cl.label || "FOR TODAY"}`;
+    document.getElementById("final-label").textContent = cl.label || "for today";
     document.getElementById("final-title").textContent = cl.title || "";
     document.getElementById("closing-message").textContent = cl.closingMessage || "";
     document.getElementById("closing-sign").textContent = c.senderName || c.dateLabel || "";
@@ -248,7 +248,7 @@
     if (ac.state === "suspended") ac.resume();
     on = !on;
     mg.gain.setTargetAtTime(on ? 0.14 : 0, ac.currentTime, 0.4);
-    soundBtn.textContent = on ? "SOUND ON" : "SOUND OFF";
+    soundBtn.textContent = on ? "music on" : "music off";
     soundBtn.classList.toggle("on", on);
   });
 
