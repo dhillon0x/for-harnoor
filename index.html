@@ -32,7 +32,7 @@
       <div class="intro-slate">
         <div class="intro-meta">
           <span class="micro-label warm" id="intro-slate">REEL 01 — FOR HARNOOR</span>
-          <span class="micro-label" id="intro-date">23 · 12 · 2026</span>
+          <span class="micro-label" id="intro-date">26 · 12 · 2026</span>
         </div>
         <h1 class="intro-title" id="intro-name">Harnoor <em>Kaur</em></h1>
         <div class="intro-row">
@@ -125,52 +125,12 @@ for k in range(petals):
       </div>
     </section>
 
-    <!-- ==================== REEL IV: WORD-ASCII & SKETCH STUDY ==================== -->
-    <section class="scene" id="scene-ascii" data-scene="4">
-      <div class="ascii-shell">
-        <div class="ascii-head">
-          <span class="micro-label warm" id="ascii-label">V / TYPE STUDY</span>
-          <span class="micro-label">live render</span>
-        </div>
-
-        <div class="ascii-bar">
-          <div class="ascii-bar-group">
-            <button class="text-control active" id="ascii-mode-words" type="button">word art</button>
-            <button class="text-control" id="ascii-mode-sketch" type="button">sketch</button>
-            <select id="ascii-palette" aria-label="Color tone">
-              <option value="bone">archival silver</option>
-              <option value="rose">dusty rose</option>
-              <option value="tungsten">warm tungsten</option>
-              <option value="color">true tone</option>
-            </select>
-          </div>
-          <input type="text" id="ascii-words-input" placeholder="custom words" aria-label="Custom words" />
-        </div>
-
-        <div class="ascii-frame">
-          <canvas id="ascii-canvas"></canvas>
-        </div>
-
-        <div class="ascii-foot">
-          <p class="ascii-note" id="ascii-subtitle"></p>
-          <div class="ascii-bar-group">
-            <label class="text-control" style="cursor:pointer">
-              upload photo
-              <input type="file" id="ascii-file-input" accept="image/*" />
-            </label>
-            <button class="text-control" id="ascii-replay" type="button">replay</button>
-            <button class="text-control" id="ascii-save" type="button">save png</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== REEL V: FOR TODAY & END SLATE ==================== -->
-    <section class="scene" id="scene-final" data-scene="5">
+    <!-- ==================== REEL IV: FOR TODAY & END SLATE ==================== -->
+    <section class="scene" id="scene-final" data-scene="4">
       <div class="final-shell">
         <div class="final-header">
           <h2 class="final-title" id="final-title">take today easy</h2>
-          <span class="micro-label warm" id="final-label">VI / FOR TODAY</span>
+          <span class="micro-label warm" id="final-label">V / FOR TODAY</span>
         </div>
 
         <div class="day-grid" id="day-grid"></div>
@@ -228,7 +188,6 @@ for k in range(petals):
   <script src="config.js"></script>
   <script src="js/void-scene.js"></script>
   <script src="js/bloom-scene.js"></script>
-  <script src="js/ascii-scene.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
