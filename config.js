@@ -1,21 +1,21 @@
 /**
  * =========================================================================
- *  PERSONALIZATION CONFIG — Edit every line & image here in one file.
- *  Open with `?customize=1` to edit live in browser & download config.js.
+ *  PERSONALIZATION CONFIG — Edit every photo, video, caption & line here.
+ *  Open with `?customize=1` to edit text live and download config.js.
  *
- *  To swap in your own photos, put them inside `photos/` and change the
- *  `image` paths below (e.g. "photos/memory1.jpg", "photos/portrait.jpg").
- *  To enable your voice note, drop it at `audio/voice-note.mp3` and set
- *  `closingScene.voiceNote.url = "audio/voice-note.mp3"`.
+ *  Tip: Set `featured: true` on any 6 items in `voidScene.memories` to pick
+ *       which 6 float in the main Void scene. All 16 photos & 3 clips appear
+ *       in "full roll".
  * =========================================================================
  */
 window.SITE_CONFIG = {
   recipientName: "Harnoor Kaur",
-  senderName: "", // optional sign-off, e.g. "— harpinder"
+  senderName: "", // optional sign-off
   dateLabel: "26 · 12 · 2026",
 
   intro: {
     slate: "REEL 01 — FOR HARNOOR",
+    backdropImage: "photos/p14.jpg",
     subtitle: "couldn't call or give you anything in person today. so i built this instead.",
     buttonText: "Enter",
   },
@@ -35,64 +35,36 @@ window.SITE_CONFIG = {
     },
   ],
 
+  // Optional tiny "then" childhood pair shown under Note 02
+  childhoodPair: [
+    { src: "photos/p01.jpg", label: "then · 01" },
+    { src: "photos/p02.jpg", label: "then · 02" },
+  ],
+
   voidScene: {
     label: "THE ARCHIVE",
     hint: "drag to look around · tap a print",
     memories: [
-      {
-        id: 1,
-        frame: "11A",
-        title: "First Light",
-        date: "roll 01",
-        image: "assets/memory-01-moon.jpg",
-        caption: "quiet skies",
-        message: "the kind of night where everything slows down for a second.",
-      },
-      {
-        id: 2,
-        frame: "14A",
-        title: "2 AM",
-        date: "roll 01",
-        image: "assets/memory-02-window.jpg",
-        caption: "late calls",
-        message: "still remember talking past midnight while the street went completely empty.",
-      },
-      {
-        id: 3,
-        frame: "17A",
-        title: "Still",
-        date: "roll 01",
-        image: "assets/memory-03-rose.jpg",
-        caption: "kept close",
-        message: "not a posed frame — just a quiet one i wanted to keep.",
-      },
-      {
-        id: 4,
-        frame: "21A",
-        title: "Dusk",
-        date: "roll 02",
-        image: "assets/memory-04-street.jpg",
-        caption: "between days",
-        message: "even from far away, some moments just stay put in the back of my head.",
-      },
-      {
-        id: 5,
-        frame: "24A",
-        title: "Afternoon",
-        date: "roll 02",
-        image: "assets/memory-05-light.jpg",
-        caption: "warm light",
-        message: "if i could pause one completely normal hour and sit in it, it would look like this.",
-      },
-      {
-        id: 6,
-        frame: "28A",
-        title: "Always",
-        date: "roll 02",
-        image: "assets/memory-06-stars.jpg",
-        caption: "looking up",
-        message: "every frame here is just a small reminder of how glad i am to know you.",
-      },
+      { id: 1,  frame: "01A", title: "Garden",    date: "roll 01", type: "image", src: "photos/p13.jpg", featured: true,  message: "" },
+      { id: 2,  frame: "02A", title: "Blue",      date: "roll 01", type: "image", src: "photos/p12.jpg", featured: true,  message: "" },
+      { id: 3,  frame: "03A", title: "Sunlight",  date: "roll 01", type: "image", src: "photos/p14.jpg", featured: true,  message: "" },
+      { id: 4,  frame: "04A", title: "Close",     date: "roll 01", type: "image", src: "photos/p04.jpg", featured: true,  message: "" },
+      { id: 5,  frame: "05A", title: "Smile",     date: "roll 01", type: "image", src: "photos/p10.jpg", featured: true,  message: "" },
+      { id: 6,  frame: "06A", title: "Park",      date: "roll 01", type: "image", src: "photos/p08.jpg", featured: true,  message: "" },
+      { id: 7,  frame: "07A", title: "Then · I",  date: "roll 00", type: "image", src: "photos/p01.jpg", featured: false, message: "" },
+      { id: 8,  frame: "08A", title: "Then · II", date: "roll 00", type: "image", src: "photos/p02.jpg", featured: false, message: "" },
+      { id: 9,  frame: "09A", title: "Yellow",    date: "roll 01", type: "image", src: "photos/p03.jpg", featured: false, message: "" },
+      { id: 10, frame: "10A", title: "Eyes",      date: "roll 01", type: "image", src: "photos/p05.jpg", featured: false, message: "" },
+      { id: 11, frame: "11A", title: "Kid",       date: "roll 00", type: "image", src: "photos/p06.jpg", featured: false, message: "" },
+      { id: 12, frame: "12A", title: "Ivy",       date: "roll 02", type: "image", src: "photos/p07.jpg", featured: false, message: "" },
+      { id: 13, frame: "13A", title: "Profile",   date: "roll 02", type: "image", src: "photos/p09.jpg", featured: false, message: "" },
+      { id: 14, frame: "14A", title: "Home",      date: "roll 02", type: "image", src: "photos/p11.jpg", featured: false, message: "" },
+      { id: 15, frame: "15A", title: "Mirror",    date: "roll 02", type: "image", src: "photos/p15.jpg", featured: false, message: "" },
+      { id: 16, frame: "16A", title: "Trees",     date: "roll 02", type: "image", src: "photos/p16.jpg", featured: false, message: "" },
+      // 3 moving clips (set `rotate: -90 | 0 | 90` if orientation differs on your device)
+      { id: 17, frame: "MOV 01", title: "Clip 01", date: "reel", type: "video", src: "videos/v01.mp4", rotate: 0, featured: false, message: "" },
+      { id: 18, frame: "MOV 02", title: "Clip 02", date: "reel", type: "video", src: "videos/v02.mp4", rotate: 0, featured: false, message: "" },
+      { id: 19, frame: "MOV 03", title: "Clip 03", date: "reel", type: "video", src: "videos/v03.mp4", rotate: 0, featured: false, message: "" },
     ],
   },
 
@@ -107,21 +79,9 @@ window.SITE_CONFIG = {
     label: "FOR TODAY",
     title: "take today easy",
     moments: [
-      {
-        label: "morning",
-        time: "08:00",
-        text: "hope your day starts slow and gentle. no rush to be anywhere else right now.",
-      },
-      {
-        label: "midday",
-        time: "14:00",
-        text: "put on one song you really like and breathe for three minutes.",
-      },
-      {
-        label: "evening",
-        time: "22:00",
-        text: "come back to the archive anytime. it'll stay right here.",
-      },
+      { label: "morning", time: "08:00", text: "hope your day starts slow and gentle. no rush to be anywhere else right now." },
+      { label: "midday",  time: "14:00", text: "put on one song you really like and breathe for three minutes." },
+      { label: "evening", time: "22:00", text: "come back to the archive anytime. it'll stay right here." },
     ],
     song: {
       title: "listen to the song i picked",
@@ -134,6 +94,6 @@ window.SITE_CONFIG = {
       durationHint: "recorded when it was quiet",
       emptyText: "not recorded yet",
     },
-    closingMessage: "happy special day, harnoor. really glad you're in my life.",
+    closingMessage: "happy birthday, harnoor. really glad you're in my life.",
   },
 };
