@@ -12,16 +12,15 @@ A quiet, mobile-first cinematic micro-site designed to be opened on a phone with
 6. **Written In Your Name (Word-ASCII & Sketch Reveal)** — Switch between custom Word-ASCII portrait projection (`FOR-UN` / `FOR-U-NOOR` style) and Sobel Sketch Reveal with glowing scanline sweep + typewriter quote (`for-u` style). Works out of the box with a procedural rose-and-moon artwork, or auto-loads `photos/portrait.jpg`, and lets you upload any photo privately in the browser and save as PNG.
 7. **Across the Day, Voice Note & Closing** — Morning / Mid-day / Evening pacing cards, optional song link, custom voice-note audio player (`audio/voice-note.mp3`), closing note, and replay.
 
-## How to Customize (Easy!)
+## How to Customize
 
-- **Option A — Live Editor:** Open the site with `?customize=1` at the end of the URL (e.g. `https://dhillon0x.github.io/for-harnoor/?customize=1`). Click **Customize** in the bottom right, edit your messages, preview live, and click **Download config.js**, then replace `config.js` in the repo.
-- **Option B — Edit `config.js` directly:** All texts, titles, words, song link, and memory entries live in one single file: `config.js`.
+- **Option A — Live Editor:** Open the site with `?customize=1` at the end of the URL (e.g. `https://dhillon0x.github.io/for-harnoor/?customize=1`), click **edit config**, tweak lines, preview live, and click **download config.js**, then replace `config.js` in the repo.
+- **Option B — Edit `config.js` directly:** All texts, titles, words, song link, and image paths live in `config.js`.
 
-### Adding Photos & Voice Note
+### Replacing Photos & Voice Note
 
-- Drop up to 6 photos into `photos/` named `memory1.jpg` through `memory6.jpg` (or update the filenames in `config.js`).
-- Drop a portrait photo into `photos/portrait.jpg` for the Word-ASCII / Sketch Reveal screen.
-- Drop a 2–3 minute recorded voice note into `audio/voice-note.mp3` — the player activates automatically!
+- Default 35mm darkroom stills live in `assets/`. To swap in your own photos, drop them into `photos/` and update the `image` paths in `config.js` (e.g. `"photos/memory1.jpg"`, `"photos/portrait.jpg"`).
+- Drop a 2–3 minute recorded voice note at `audio/voice-note.mp3` and set `closingScene.voiceNote.url` to `"audio/voice-note.mp3"`.
 
 ## Running Locally
 
