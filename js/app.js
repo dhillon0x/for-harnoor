@@ -264,6 +264,7 @@
       { key: "notes.0.text", label: "note 01", type: "textarea" },
       { key: "notes.1.text", label: "note 02", type: "textarea" },
       { key: "notes.1.whisperText", label: "hidden whisper", type: "textarea" },
+      { key: "voidScene.bottomQuote", label: "archive bottom quote", type: "textarea" },
       { key: "bloomScene.message", label: "flowers caption", type: "textarea" },
       { key: "closingScene.song.url", label: "song link url", type: "input" },
       { key: "closingScene.voiceNote.url", label: "voice note url", type: "input" },
