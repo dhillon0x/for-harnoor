@@ -76,6 +76,8 @@
     document.getElementById("intro-date").textContent = c.dateLabel || "";
     document.getElementById("intro-subtitle").textContent = c.intro.subtitle || "";
     document.getElementById("btn-begin").textContent = `${c.intro.buttonText || "Enter"} →`;
+    const introBg = document.getElementById("intro-backdrop-img");
+    if (introBg && c.intro.backdropImage) introBg.src = c.intro.backdropImage;
 
     // Editorial Notes Grid
     const grid = document.getElementById("notes-grid");
@@ -109,6 +111,24 @@
         trigger.addEventListener("click", () => panel.classList.toggle("open"));
         body.appendChild(trigger);
         body.appendChild(panel);
+      }
+
+      if (n.index === "02" && Array.isArray(c.childhoodPair) && c.childhoodPair.length) {
+        const pair = document.createElement("div");
+        pair.className = "childhood-pair";
+        c.childhoodPair.forEach((item) => {
+          const fig = document.createElement("div");
+          fig.className = "childhood-item";
+          const img = document.createElement("img");
+          img.src = item.src;
+          img.alt = item.label || "";
+          const cap = document.createElement("span");
+          cap.textContent = item.label || "";
+          fig.appendChild(img);
+          fig.appendChild(cap);
+          pair.appendChild(fig);
+        });
+        body.appendChild(pair);
       }
 
       row.appendChild(meta);
