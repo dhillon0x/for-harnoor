@@ -153,7 +153,7 @@
   function buildAll() {
     const cfg = window.SITE_CONFIG.voidScene;
     allMemories = cfg.memories || [];
-    document.getElementById("void-label").textContent = `III / ${cfg.label || "THE ARCHIVE"}`;
+    document.getElementById("void-label").textContent = cfg.label || "memories";
     document.getElementById("void-hint").textContent = cfg.hint || "";
     const eyesImg = document.getElementById("void-eyes-img");
     if (eyesImg && cfg.backgroundImage) eyesImg.src = cfg.backgroundImage;
@@ -162,8 +162,8 @@
 
     const imgCount = allMemories.filter((m) => m.type !== "video").length;
     const vidCount = allMemories.filter((m) => m.type === "video").length;
-    document.getElementById("btn-open-roll").textContent = `full roll (${imgCount} · ${vidCount})`;
-    rollCount.textContent = `FULL ROLL — ${imgCount} STILLS · ${vidCount} CLIPS`;
+    document.getElementById("btn-open-roll").textContent = `see all (${imgCount} · ${vidCount})`;
+    rollCount.textContent = `all ${imgCount} photos & ${vidCount} clips`;
 
     // 1. Build 6 Hero Floating Prints in The Void
     const featured = allMemories
@@ -222,7 +222,7 @@
         cell.innerHTML = `
           <div class="roll-thumb" style="aspect-ratio:4/5">
             <video src="${escapeHtml(mem.src)}#t=0.4" muted playsinline preload="metadata" style="${mem.rotate ? `transform:rotate(${mem.rotate}deg) scale(1.35)` : ''}"></video>
-            <span class="roll-play-badge">PLAY</span>
+            <span class="roll-play-badge">play</span>
           </div>
           <div class="roll-cell-meta">
             <span class="print-title">${escapeHtml(mem.title)}</span>
@@ -242,6 +242,11 @@
       }
       cell.addEventListener("click", () => openItem(allIdx));
     });
+  }
+
+  function syncModalBodyClass() {
+    const anyOpen = modal.classList.contains("open") || rollOverlay.classList.contains("open");
+    document.body.classList.toggle("modal-open", anyOpen);
   }
 
   function openItem(allIdx) {
@@ -279,6 +284,7 @@
     plateMsg.textContent = mem.message || "";
     plateMsg.style.display = mem.message ? "block" : "none";
     modal.classList.add("open");
+    syncModalBodyClass();
   }
 
   function closeItem() {
@@ -290,16 +296,19 @@
       sceneEl.classList.remove("has-focus");
     }
     prints.forEach((p) => p.el.classList.remove("dimmed"));
+    syncModalBodyClass();
   }
 
   document.getElementById("btn-open-roll").addEventListener("click", () => {
     rollOverlay.classList.add("open");
     sceneEl.classList.add("has-focus");
+    syncModalBodyClass();
   });
   document.getElementById("roll-close").addEventListener("click", () => {
     rollOverlay.classList.remove("open");
     sceneEl.scrollTop = 0;
     if (focusedAllIdx === -1) sceneEl.classList.remove("has-focus");
+    syncModalBodyClass();
   });
 
   document.getElementById("plate-close").addEventListener("click", closeItem);
@@ -414,12 +423,16 @@
       } else {
         closeItem();
         rollOverlay.classList.remove("open");
+        syncModalBodyClass();
         if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
       }
     },
     closeModal() {
       if (modal.classList.contains("open")) closeItem();
-      else rollOverlay.classList.remove("open");
+      else {
+        rollOverlay.classList.remove("open");
+        syncModalBodyClass();
+      }
     },
     isModalOpen: () => modal.classList.contains("open") || rollOverlay.classList.contains("open"),
   };
