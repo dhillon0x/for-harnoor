@@ -1,200 +1,148 @@
 /**
  * =========================================================================
- *  PERSONALIZATION CONFIG — Edit everything here in one place!
- *  Tip: Open the site with `?customize=1` in the URL to edit live and
- *       download a ready-to-paste `config.js`.
+ *  PERSONALIZATION CONFIG — Edit every line & image here in one file.
+ *  Open with `?customize=1` to edit live in browser & download config.js.
+ *
+ *  To swap in your own photos, put them inside `photos/` and change the
+ *  `image` paths below (e.g. "photos/memory1.jpg", "photos/portrait.jpg").
+ *  To enable your voice note, drop it at `audio/voice-note.mp3` and set
+ *  `closingScene.voiceNote.url = "audio/voice-note.mp3"`.
  * =========================================================================
  */
 window.SITE_CONFIG = {
   recipientName: "Harnoor Kaur",
-  senderName: "", // Optional sign-off (e.g. "— Always yours" or your name)
-  dateLabel: "A quiet day, just for you",
+  senderName: "", // optional sign-off, e.g. "— harpinder"
+  dateLabel: "23 · 12 · 2026",
 
-  // Landing screen
   intro: {
-    eyebrow: "Open this when you have 5 quiet minutes",
-    subtitle:
-      "I couldn't video call you or hand you something today — so I made a quiet little corner of the internet just for you.",
-    buttonText: "Tap to begin",
+    slate: "REEL 01 — FOR HARNOOR",
+    subtitle: "couldn't call or give you anything in person today. so i built this instead.",
+    buttonText: "Enter",
   },
 
-  // Screen 1 — A Little Note (customizable)
-  noteOne: {
-    eyebrow: "01 · A Little Note",
-    title: "Before anything else",
-    body: [
-      "Distance has bad timing, and screens can feel a little too small for what I actually want to say.",
-      "So instead of rushing it into a single message, I slowed it down into something you can open whenever you want and tap through at your own pace.",
-    ],
-    footer: "You deserve something that feels unhurried.",
-    noteTag: "Edit this note anytime in config.js",
-  },
+  notes: [
+    {
+      index: "01",
+      label: "note one",
+      text: "no video call today, nothing i could hand you across a table. take five quiet minutes with this — there's nothing you have to reply to.",
+    },
+    {
+      index: "02",
+      label: "note two",
+      text: "it's honestly always the ordinary parts that stay with me. the calls that run past when we meant to sleep, the jokes nobody else gets, how a heavy day feels lighter five minutes into talking to you.",
+      whisperLabel: "one more line",
+      whisperText: "i just hope today feels calm and good to you.",
+    },
+  ],
 
-  // Screen 2 — A Moment I Like (customizable)
-  noteTwo: {
-    eyebrow: "02 · A Moment I Like",
-    title: "The quiet parts stay with me",
-    body: [
-      "It's never just the big moments. It's the late-night calls that somehow go on way past when we meant to sleep, the small jokes that only make sense to us, and how a normal day feels lighter after talking to you.",
-    ],
-    whisperLabel: "One more thing",
-    whisperText:
-      "Put your favorite memory or inside joke here — the one thing that always makes her smile when you bring it up.",
-  },
-
-  // Screen 3 — The Void Scene (User's movie-style concept)
-  // Drop real photos into `photos/memory1.jpg` ... `photos/memory6.jpg`
-  // or leave missing — artistic placeholder frames display automatically.
   voidScene: {
-    eyebrow: "03 · Somewhere In The Quiet",
-    title: "Every frame, still here",
-    hint: "Drag slowly to look around · tap any floating frame",
-    tapBackLabel: "Back to the void",
+    label: "THE ARCHIVE",
+    hint: "drag to look around · tap a print",
     memories: [
       {
         id: 1,
-        label: "FRAME 01",
+        frame: "11A",
         title: "First Light",
-        date: "Memory 01",
-        image: "photos/memory1.jpg",
-        moodColor: "#f2a6b8",
-        accentColor: "#ffd9e2",
-        artPreset: "moon",
-        caption: "The kind of moment that stays quiet in your head.",
-        message:
-          "Customize this message for your first photo — what you noticed about her, or the exact feeling you had that day.",
+        date: "roll 01",
+        image: "assets/memory-01-moon.jpg",
+        caption: "quiet skies",
+        message: "the kind of night where everything slows down for a second.",
       },
       {
         id: 2,
-        label: "FRAME 02",
-        title: "Late Hours",
-        date: "Memory 02",
-        image: "photos/memory2.jpg",
-        moodColor: "#9fd4f5",
-        accentColor: "#d9f0ff",
-        artPreset: "waves",
-        caption: "Somewhere past midnight, still not wanting to hang up.",
-        message:
-          "Swap in a late-night call memory here — a laugh you still replay, or a line she said that you never forgot.",
+        frame: "14A",
+        title: "2 AM",
+        date: "roll 01",
+        image: "assets/memory-02-window.jpg",
+        caption: "late calls",
+        message: "still remember talking past midnight while the street went completely empty.",
       },
       {
         id: 3,
-        label: "FRAME 03",
-        title: "That Smile",
-        date: "Memory 03",
-        image: "photos/memory3.jpg",
-        moodColor: "#f7c79c",
-        accentColor: "#ffe9d2",
-        artPreset: "aurora",
-        caption: "Not a posed frame. Just you being effortlessly you.",
-        message:
-          "Write what makes this picture your favorite — the small detail most people might scroll past, but you didn't.",
+        frame: "17A",
+        title: "Still",
+        date: "roll 01",
+        image: "assets/memory-03-rose.jpg",
+        caption: "kept close",
+        message: "not a posed frame — just a quiet one i wanted to keep.",
       },
       {
         id: 4,
-        label: "FRAME 04",
-        title: "Soft Rain",
-        date: "Memory 04",
-        image: "photos/memory4.jpg",
-        moodColor: "#b8a6f2",
-        accentColor: "#e6deff",
-        artPreset: "rain",
-        caption: "If I could pause one ordinary afternoon, it'd be this.",
-        message:
-          "Even when we're not in the same place, looking at these moments feels like stepping into a room where time slows down.",
+        frame: "21A",
+        title: "Dusk",
+        date: "roll 02",
+        image: "assets/memory-04-street.jpg",
+        caption: "between days",
+        message: "even from far away, some moments just stay put in the back of my head.",
       },
       {
         id: 5,
-        label: "FRAME 05",
-        title: "Still Orbiting",
-        date: "Memory 05",
-        image: "photos/memory5.jpg",
-        moodColor: "#9ee5d8",
-        accentColor: "#dcfff8",
-        artPreset: "constellation",
-        caption: "No noise around. Just the things worth keeping close.",
-        message:
-          "Add a quiet promise or something you're looking forward to doing together when you finally get to see her.",
+        frame: "24A",
+        title: "Afternoon",
+        date: "roll 02",
+        image: "assets/memory-05-light.jpg",
+        caption: "warm light",
+        message: "if i could pause one completely normal hour and sit in it, it would look like this.",
       },
       {
         id: 6,
-        label: "FRAME 06",
+        frame: "28A",
         title: "Always",
-        date: "Memory 06",
-        image: "photos/memory6.jpg",
-        moodColor: "#f29fb0",
-        accentColor: "#ffe1e8",
-        artPreset: "rose",
-        caption: "Floating right here whenever I miss you.",
-        message:
-          "Every picture here is just proof of how easily you turn normal days into something I actually want to remember.",
+        date: "roll 02",
+        image: "assets/memory-06-stars.jpg",
+        caption: "looking up",
+        message: "every frame here is just a small reminder of how glad i am to know you.",
       },
     ],
   },
 
-  // Screen 4 — Hand-Heart + 3D ASCII Bouquet & Morpho Butterfly
   bloomScene: {
-    eyebrow: "04 · Since I Couldn't Hand You Flowers",
-    prompt: "Tap the heart to let it bloom",
-    headline: "FOR YOU, HARNOOR",
-    message:
-      "I couldn't bring you a real bouquet today — so I folded every petal, every ribbon, and a quiet butterfly out of light and code for you.",
-    subMessage: "Always hoping your day feels softer than yesterday.",
+    label: "FLOWERS",
+    prompt: "tap to open",
+    headline: "for you, harnoor",
+    message: "since i couldn't hand you real flowers today, i kept the ones i made in code — with the butterfly still orbiting.",
   },
 
-  // Screen 5 — Custom Word-ASCII Portrait & Sketch Reveal
-  // Drop `photos/portrait.jpg` into the repo to auto-render her portrait!
-  // Otherwise a delicate glowing rose & crescent silhouette renders automatically.
   asciiScene: {
-    eyebrow: "05 · Written In Your Name",
-    title: "Built from words that mean something",
-    subtitle:
-      "Rendered out of custom words — tap below to try any photo privately right on your phone.",
-    image: "photos/portrait.jpg",
-    words: "HARNOOR KAUR  ALWAYS  LIGHT  ",
-    quoteLine1: "Out of all the noise in the world,",
-    quoteLine2: "you're the quiet I keep coming back to.",
+    label: "TYPE STUDY",
+    subtitle: "drawn out of your name. you can also drop any photo below — it stays only on your phone.",
+    image: "assets/memory-03-rose.jpg", // Replace with "photos/portrait.jpg"
+    words: "HARNOOR KAUR  ",
+    quoteLine1: "out of all the noise,",
+    quoteLine2: "some people just feel quiet.",
   },
 
-  // Screen 6 — Day-Pacing Notes, Voice Note, Song & Closing
   closingScene: {
-    eyebrow: "06 · For The Rest Of Today",
-    title: "Take today gently",
+    label: "FOR TODAY",
+    title: "take today easy",
     moments: [
       {
-        id: "morning",
-        label: "Morning",
-        time: "When you wake up",
-        text: "Good morning, Harnoor. No rush, no pressure today — just hoping the day starts kind to you.",
+        label: "morning",
+        time: "08:00",
+        text: "hope your day starts slow and gentle. no rush to be anywhere else right now.",
       },
       {
-        id: "midday",
-        label: "Mid-day",
-        time: "Halfway through",
-        text: "Put on a song that feels like home for three minutes. You're doing better than you think.",
+        label: "midday",
+        time: "14:00",
+        text: "put on one song you really like and breathe for three minutes.",
       },
       {
-        id: "evening",
-        label: "Evening",
-        time: "When it gets quiet",
-        text: "Come back to the floating frames or hit replay whenever you want a reminder that someone's cheering for you from afar.",
+        label: "evening",
+        time: "22:00",
+        text: "come back to the archive anytime. it'll stay right here.",
       },
     ],
     song: {
-      enabled: true,
-      title: "A song that reminded me of you",
+      title: "listen to the song i picked",
       artist: "",
       url: "", // Paste Spotify / YouTube link here
     },
     voiceNote: {
-      url: "audio/voice-note.mp3", // Drop your 2-3 min voice note at audio/voice-note.mp3
-      title: "A quick voice note",
-      durationHint: "2–3 min · recorded when it was quiet",
-      placeholderText:
-        "A quiet voice note lives right here when it's ready to listen.",
+      title: "voice note",
+      url: "", // Drop audio/voice-note.mp3 and set "audio/voice-note.mp3" here
+      durationHint: "recorded when it was quiet",
+      emptyText: "not recorded yet",
     },
-    closingMessage:
-      "Happy special day, Harnoor Kaur. Even when I can't be there in person or on a video call, I wanted you to have something real that stayed with you after you closed your phone.",
-    closingWhisper: "Replay it anytime you want.",
+    closingMessage: "happy special day, harnoor. really glad you're in my life.",
   },
 };
