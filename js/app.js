@@ -14,13 +14,14 @@
   let current = 0;
 
   reelNav.innerHTML = "";
-  const reelLinks = scenes.map((_, idx) => {
+  const reelLinks = PAGE_NAMES.map((name, i) => {
+    const targetScene = i + 1;
     const b = document.createElement("button");
     b.type = "button";
-    b.className = "reel-link" + (idx === 0 ? " active" : "");
-    b.textContent = PAGE_NAMES[idx] || String(idx + 1);
-    b.setAttribute("aria-label", `Go to ${PAGE_NAMES[idx] || idx + 1}`);
-    b.addEventListener("click", () => goTo(idx));
+    b.className = "reel-link";
+    b.textContent = name;
+    b.setAttribute("aria-label", `Go to ${name}`);
+    b.addEventListener("click", () => goTo(targetScene));
     reelNav.appendChild(b);
     return b;
   });
@@ -29,21 +30,26 @@
     if (idx < 0 || idx >= scenes.length) return;
     current = idx;
     scenes.forEach((s, i) => s.classList.toggle("active", i === idx));
-    reelLinks.forEach((b, i) => b.classList.toggle("active", i === idx));
+    reelLinks.forEach((b, i) => b.classList.toggle("active", i + 1 === idx));
 
-    bottomBar.classList.toggle("hidden", idx === 0);
-    navPrev.disabled = idx === 0;
+    bottomBar.classList.toggle("hidden", idx <= 1);
+    navPrev.disabled = idx <= 1;
     navNext.disabled = idx === scenes.length - 1;
     navNext.textContent = idx === scenes.length - 2 ? "for today →" : "next →";
 
-    if (window.VoidScene) window.VoidScene.setActive(idx === 2);
-    if (window.BloomScene) window.BloomScene.setActive(idx === 3);
+    if (window.CelebrateScene) window.CelebrateScene.setActive(idx === 0);
+    if (window.VoidScene) window.VoidScene.setActive(idx === 3);
+    if (window.BloomScene) window.BloomScene.setActive(idx === 4);
   }
 
-  document.getElementById("btn-begin").addEventListener("click", () => goTo(1));
+  document.getElementById("btn-celebrate-continue").addEventListener("click", () => goTo(1));
+  document.getElementById("btn-begin").addEventListener("click", () => goTo(2));
   navPrev.addEventListener("click", () => goTo(current - 1));
   navNext.addEventListener("click", () => goTo(current + 1));
-  document.getElementById("btn-replay-all").addEventListener("click", () => goTo(0));
+  document.getElementById("btn-replay-all").addEventListener("click", () => {
+    if (window.CelebrateScene) window.CelebrateScene.reset();
+    goTo(0);
+  });
 
   window.addEventListener("keydown", (e) => {
     if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
@@ -306,6 +312,7 @@
       fields.forEach((f) => setP(window.SITE_CONFIG, f.key, inputs[f.key].value));
       (window.SITE_CONFIG.voidScene.memories || []).forEach((m, i) => { m.message = inputs[`m_${i}`].value; });
       hydrate();
+      if (window.CelebrateScene) window.CelebrateScene.refresh();
       if (window.VoidScene) window.VoidScene.refresh();
       if (window.BloomScene) window.BloomScene.refresh();
     };
@@ -323,6 +330,7 @@
   }
 
   hydrate();
+  if (window.CelebrateScene) window.CelebrateScene.init();
   if (window.VoidScene) window.VoidScene.init();
   if (window.BloomScene) window.BloomScene.init();
 })();
