@@ -4,50 +4,57 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#000000" />
-  <title>Harnoor Kaur</title>
+  <meta name="theme-color" content="#120e0c" />
+  <title>for harnoor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Procedural 35mm Silver-Halide Film Grain -->
+  <!-- Subtle warm paper-fiber grain & candlelight vignette -->
   <canvas id="grain-canvas" aria-hidden="true"></canvas>
+  <div class="candle-glow" aria-hidden="true"></div>
   <div class="optical-vignette" aria-hidden="true"></div>
 
-  <!-- Minimal Bare Top Rail -->
+  <!-- Soft Handmade Top Bar -->
   <header class="topbar">
-    <div class="wordmark" id="brand-mark">HARNOOR KAUR</div>
-    <nav class="reel-index" id="reel-index" aria-label="Reels"></nav>
-    <button class="sound-link" id="sound-toggle" type="button">SOUND OFF</button>
+    <div class="wordmark" id="brand-mark">for harnoor</div>
+    <nav class="chapter-nav" id="reel-index" aria-label="Pages"></nav>
+    <button class="sound-link" id="sound-toggle" type="button">music off</button>
   </header>
 
   <main class="app">
-    <!-- ==================== REEL 0: OPENING TITLE SLATE ==================== -->
+    <!-- ==================== PAGE 1: COVER LETTER ==================== -->
     <section class="scene active" id="scene-intro" data-scene="0">
-      <div class="intro-backdrop-photo" aria-hidden="true">
-        <img id="intro-backdrop-img" src="photos/p14.jpg" alt="" />
-      </div>
-      <div class="intro-slate">
-        <div class="intro-meta">
-          <span class="micro-label warm" id="intro-slate">REEL 01 — FOR HARNOOR</span>
-          <span class="micro-label" id="intro-date">26 · 12 · 2026</span>
+      <div class="cover-wrap">
+        <div class="cover-card">
+          <div class="wax-dot" aria-hidden="true"></div>
+          <div class="cover-date" id="intro-date">26 december 2026</div>
+          <div class="cover-eyebrow" id="intro-slate">a little birthday letter</div>
+          <h1 class="cover-title" id="intro-name">Harnoor <em>Kaur</em></h1>
+          <p class="cover-sub" id="intro-subtitle"></p>
+          <button class="open-btn" id="btn-begin" type="button">open this →</button>
         </div>
-        <h1 class="intro-title" id="intro-name">Harnoor <em>Kaur</em></h1>
-        <div class="intro-row">
-          <p class="intro-sub" id="intro-subtitle"></p>
-          <button class="hairline-action" id="btn-begin" type="button">Enter →</button>
+
+        <div class="cover-photo-wrap" aria-hidden="true">
+          <div class="tape-strip"></div>
+          <div class="polaroid-frame cover-polaroid">
+            <img id="intro-backdrop-img" src="photos/p14.jpg" alt="" />
+            <div class="polaroid-cap">happy birthday</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== REEL I: EDITORIAL NOTES ==================== -->
+    <!-- ==================== PAGE 2: NOTES ==================== -->
     <section class="scene" id="scene-notes" data-scene="1">
-      <div class="notes-grid" id="notes-grid"></div>
+      <div class="letter-sheet">
+        <div class="notes-grid" id="notes-grid"></div>
+      </div>
     </section>
 
-    <!-- ==================== REEL II: THE VOID ==================== -->
+    <!-- ==================== PAGE 3: MEMORIES ==================== -->
     <section class="scene" id="scene-void" data-scene="2">
       <div class="void-eyes-bg" aria-hidden="true">
         <img id="void-eyes-img" src="photos/p05.jpg" alt="" />
@@ -56,10 +63,10 @@
       <div class="void-lightshaft" id="void-lightshaft" aria-hidden="true"></div>
 
       <div class="void-corner">
-        <span class="micro-label warm" id="void-label">III / THE ARCHIVE</span>
+        <span class="hand-label" id="void-label">memories</span>
         <div class="void-corner-right">
-          <span class="micro-label void-hint-inline" id="void-hint">drag to look around · tap a print</span>
-          <button class="text-control" id="btn-open-roll" type="button" style="pointer-events:auto;color:var(--tungsten)">full roll</button>
+          <span class="quiet-hint void-hint-inline" id="void-hint">move slowly · tap any photo</span>
+          <button class="soft-link" id="btn-open-roll" type="button" style="pointer-events:auto">see all</button>
         </div>
       </div>
 
@@ -67,43 +74,43 @@
         <div class="void-world" id="void-world"></div>
       </div>
 
-      <!-- Quiet bottom quote where the silhouette stood -->
+      <!-- Her eyes quote sitting right at the bottom -->
       <div class="void-quote-wrap" id="observer-figure">
         <p class="void-quote" id="void-bottom-quote"></p>
       </div>
 
-      <!-- Full Contact Sheet Drawer/Overlay (All 16 photos + 3 video clips) -->
-      <div class="roll-overlay" id="roll-overlay" role="dialog" aria-modal="true" aria-label="Full archive roll">
+      <!-- Scrapbook View (All 16 photos + 3 video clips) -->
+      <div class="roll-overlay" id="roll-overlay" role="dialog" aria-modal="true" aria-label="All photos and videos">
         <div class="roll-header">
-          <span class="micro-label warm" id="roll-count">FULL ROLL</span>
-          <button class="hairline-action" id="roll-close" type="button" style="font-size:10px;padding:3px 0 4px">back to void</button>
+          <span class="hand-label" id="roll-count" style="font-size:26px">all the photos &amp; clips</span>
+          <button class="soft-link" id="roll-close" type="button">← back</button>
         </div>
         <div class="roll-scroll" id="roll-scroll">
-          <div class="roll-section-label micro-label">still frames</div>
+          <div class="roll-section-label">photos</div>
           <div class="roll-grid" id="roll-photo-grid"></div>
-          <div class="roll-section-label micro-label" style="margin-top:34px">moving clips</div>
+          <div class="roll-section-label" style="margin-top:34px">videos</div>
           <div class="roll-video-grid" id="roll-video-grid"></div>
         </div>
       </div>
 
-      <!-- Sharp Exhibition Plate Modal (supports images & videos) -->
+      <!-- Photo / Video Keepsake Viewer -->
       <div class="exhibition-modal" id="exhibition-modal" role="dialog" aria-modal="true" aria-labelledby="plate-title">
         <div class="plate-layout">
           <div class="plate-photo" id="plate-media-wrap">
             <img id="plate-img" src="" alt="" />
             <video id="plate-video" controls playsinline preload="metadata" style="display:none"></video>
+            <div class="plate-polaroid-foot">
+              <span class="plate-hand-title" id="plate-title"></span>
+              <span class="plate-small-num" id="plate-frame"></span>
+            </div>
           </div>
           <div class="plate-info">
-            <div class="plate-kicker">
-              <span id="plate-frame"></span>
-              <span id="plate-date"></span>
-            </div>
-            <h2 class="plate-title" id="plate-title"></h2>
+            <span class="quiet-hint" id="plate-date"></span>
             <p class="plate-message" id="plate-message"></p>
             <div class="plate-nav">
               <button class="text-control" id="plate-prev" type="button">← prev</button>
               <button class="text-control" id="plate-rotate" type="button" style="display:none">rotate 90°</button>
-              <button class="hairline-action" id="plate-close" type="button" style="font-size:10px;padding:3px 0 4px">close</button>
+              <button class="soft-link" id="plate-close" type="button">close</button>
               <button class="text-control" id="plate-next" type="button">next →</button>
             </div>
           </div>
@@ -111,12 +118,12 @@
       </div>
     </section>
 
-    <!-- ==================== REEL III: HAND-HEART -> ASCII BOUQUET ==================== -->
+    <!-- ==================== PAGE 4: FLOWERS ==================== -->
     <section class="scene" id="scene-bloom" data-scene="3">
       <div class="bloom-shell">
         <div class="bloom-head">
-          <span class="micro-label warm" id="bloom-label">IV / FLOWERS</span>
-          <span class="micro-label">35mm / ascii study</span>
+          <span class="hand-label" id="bloom-label">flowers for you</span>
+          <span class="quiet-hint">tap the hands</span>
         </div>
 
         <div class="bloom-stage" id="bloom-stage" role="button" tabindex="0" aria-label="Tap to open bouquet">
@@ -124,7 +131,7 @@
           <div class="bloom-headline" id="bloom-headline">for you, harnoor</div>
 
           <div class="hands-photo-wrap" id="hands-photo-wrap">
-            <img src="assets/hand-heart.jpg" alt="Hands forming a heart in shadow" />
+            <img src="assets/hand-heart.jpg" alt="Hands forming a heart" />
             <div class="bloom-tap" id="bloom-prompt">tap to open</div>
           </div>
         </div>
@@ -134,12 +141,12 @@
           <div class="bloom-actions">
             <button class="text-control" id="btn-bloom-bouquet" type="button">bouquet</button>
             <button class="text-control" id="btn-bloom-hands" type="button">hands</button>
-            <button class="text-control" id="btn-bloom-replay" type="button">replay</button>
-            <button class="text-control" id="btn-bloom-code" type="button">code</button>
+            <button class="text-control" id="btn-bloom-replay" type="button">again</button>
+            <button class="text-control" id="btn-bloom-code" type="button">note</button>
           </div>
         </div>
 
-        <pre class="code-whisper" id="code-whisper"><code># golden-angle roses · stargazer lilies · morpho wake
+        <pre class="code-whisper" id="code-whisper"><code># golden-angle roses · stargazer lilies · butterfly wake
 GOLDEN = 2.399963229728653
 for k in range(petals):
     angle = GOLDEN * k + u * span
@@ -147,23 +154,23 @@ for k in range(petals):
       </div>
     </section>
 
-    <!-- ==================== REEL IV: FOR TODAY & END SLATE ==================== -->
+    <!-- ==================== PAGE 5: FOR TODAY & CLOSING LETTER ==================== -->
     <section class="scene" id="scene-final" data-scene="4">
       <div class="final-shell">
         <div class="final-header">
           <h2 class="final-title" id="final-title">take today easy</h2>
-          <span class="micro-label warm" id="final-label">V / FOR TODAY</span>
+          <span class="hand-label" id="final-label">for today</span>
         </div>
 
         <div class="day-grid" id="day-grid"></div>
 
-        <!-- Minimal Tape Voice Note Bar -->
+        <!-- Soft voice note strip -->
         <div class="tape-bar">
           <button class="tape-play" id="voice-play-btn" type="button" aria-label="Play voice note">▶</button>
           <div class="tape-mid">
             <div class="tape-top">
-              <span class="micro-label" id="voice-title">voice note</span>
-              <span class="micro-label" id="voice-sub"></span>
+              <span class="voice-label" id="voice-title">a voice note</span>
+              <span class="quiet-hint" id="voice-sub"></span>
             </div>
             <div class="tape-track" id="voice-progress">
               <div class="tape-fill" id="voice-progress-fill"></div>
@@ -179,31 +186,31 @@ for k in range(petals):
             <div class="end-sign" id="closing-sign"></div>
           </div>
           <div class="end-links">
-            <a class="hairline-action" id="song-link" href="#" target="_blank" rel="noopener noreferrer" style="display:none">♪ listen</a>
-            <button class="text-control" id="btn-replay-all" type="button">replay from start</button>
+            <a class="soft-link" id="song-link" href="#" target="_blank" rel="noopener noreferrer" style="display:none">♪ listen</a>
+            <button class="text-control" id="btn-replay-all" type="button">start over</button>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Minimal Bare Bottom Navigation -->
+  <!-- Soft Quiet Bottom Links -->
   <footer class="bottombar hidden" id="bottombar">
-    <button class="rail-btn" id="nav-prev" type="button">← prev</button>
+    <button class="rail-btn" id="nav-prev" type="button">← back</button>
     <button class="rail-btn" id="nav-next" type="button">next →</button>
   </footer>
 
   <!-- Hidden Customize Panel (?customize=1 only) -->
-  <button class="customize-fab" id="customize-fab" type="button">edit config</button>
-  <aside class="customize-drawer" id="customize-drawer" aria-label="Edit configuration">
+  <button class="customize-fab" id="customize-fab" type="button">edit</button>
+  <aside class="customize-drawer" id="customize-drawer" aria-label="Edit letter">
     <div class="drawer-head">
-      <span class="micro-label warm">customize</span>
+      <span class="hand-label" style="font-size:22px">edit letter</span>
       <button class="text-control" id="drawer-close" type="button">close</button>
     </div>
     <div class="drawer-body" id="drawer-body"></div>
     <div class="drawer-foot">
       <button class="text-control" id="drawer-apply" type="button">preview</button>
-      <button class="hairline-action" id="drawer-download" type="button" style="font-size:10px">download config.js</button>
+      <button class="soft-link" id="drawer-download" type="button">download config.js</button>
     </div>
   </aside>
 
