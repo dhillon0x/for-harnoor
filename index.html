@@ -4,404 +4,224 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#020306" />
-  <title>For Harnoor Kaur</title>
+  <meta name="theme-color" content="#000000" />
+  <title>Harnoor Kaur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Ambient Starlight & Dust Canvas -->
-  <canvas id="starfield-canvas" aria-hidden="true"></canvas>
-  <div class="vignette" aria-hidden="true"></div>
+  <!-- Procedural 35mm Silver-Halide Film Grain -->
+  <canvas id="grain-canvas" aria-hidden="true"></canvas>
+  <div class="optical-vignette" aria-hidden="true"></div>
 
-  <!-- Minimal Persistent Top Chrome -->
-  <header class="chrome-top">
-    <div class="brand-mark" id="brand-mark">for harnoor</div>
-    <nav class="progress-dots" id="progress-dots" aria-label="Chapter progress"></nav>
-    <button class="icon-btn" id="sound-toggle" type="button" title="Toggle soft ambient hum" aria-label="Toggle ambient sound">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="sound-icon">
-        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
-        <line x1="23" y1="9" x2="17" y2="15"></line>
-        <line x1="17" y1="9" x2="23" y2="15"></line>
-      </svg>
-    </button>
+  <!-- Minimal Bare Top Rail -->
+  <header class="topbar">
+    <div class="wordmark" id="brand-mark">HARNOOR KAUR</div>
+    <nav class="reel-index" id="reel-index" aria-label="Reels"></nav>
+    <button class="sound-link" id="sound-toggle" type="button">SOUND OFF</button>
   </header>
 
   <main class="app">
-    <!-- ==================== SCENE 0: LANDING ==================== -->
+    <!-- ==================== REEL 0: OPENING TITLE SLATE ==================== -->
     <section class="scene active" id="scene-intro" data-scene="0">
-      <div class="intro-wrap">
-        <div class="eyebrow" id="intro-eyebrow">Open this when you have 5 quiet minutes</div>
-        <h1 class="display-name" id="intro-name">Harnoor Kaur</h1>
-        <div class="intro-divider"></div>
-        <p class="lead" id="intro-subtitle"></p>
-        <button class="btn-primary" id="btn-begin" type="button">Tap to begin</button>
+      <div class="intro-backdrop-photo" aria-hidden="true">
+        <img src="assets/memory-03-rose.jpg" alt="" />
       </div>
-    </section>
-
-    <!-- ==================== SCENE 1: NOTE 1 ==================== -->
-    <section class="scene" id="scene-note-1" data-scene="1">
-      <div class="note-card">
-        <div class="eyebrow" id="note1-eyebrow"></div>
-        <h2 class="scene-title" id="note1-title"></h2>
-        <div class="note-body" id="note1-body"></div>
-        <div class="note-footer" id="note1-footer"></div>
-      </div>
-    </section>
-
-    <!-- ==================== SCENE 2: NOTE 2 ==================== -->
-    <section class="scene" id="scene-note-2" data-scene="2">
-      <div class="note-card">
-        <div class="eyebrow" id="note2-eyebrow"></div>
-        <h2 class="scene-title" id="note2-title"></h2>
-        <div class="note-body" id="note2-body"></div>
-        <button class="whisper-btn" id="whisper-btn" type="button">One more thing</button>
-        <div class="whisper-panel" id="whisper-panel">
-          <p id="whisper-text"></p>
+      <div class="intro-slate">
+        <div class="intro-meta">
+          <span class="micro-label warm" id="intro-slate">REEL 01 — FOR HARNOOR</span>
+          <span class="micro-label" id="intro-date">23 · 12 · 2026</span>
+        </div>
+        <h1 class="intro-title" id="intro-name">Harnoor <em>Kaur</em></h1>
+        <div class="intro-row">
+          <p class="intro-sub" id="intro-subtitle"></p>
+          <button class="hairline-action" id="btn-begin" type="button">Enter →</button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SCENE 3: THE VOID ==================== -->
-    <section class="scene" id="scene-void" data-scene="3">
-      <canvas id="void-canvas" aria-hidden="true"></canvas>
-      <div class="gaze-beam" id="gaze-beam" aria-hidden="true"></div>
+    <!-- ==================== REEL I: EDITORIAL NOTES ==================== -->
+    <section class="scene" id="scene-notes" data-scene="1">
+      <div class="notes-grid" id="notes-grid"></div>
+    </section>
 
-      <div class="void-header">
-        <div class="eyebrow" id="void-eyebrow" style="margin-bottom:6px"></div>
-        <h2 class="void-title" id="void-title"></h2>
-        <div class="void-hint" id="void-hint"></div>
+    <!-- ==================== REEL II: THE VOID ==================== -->
+    <section class="scene" id="scene-void" data-scene="2">
+      <canvas id="void-canvas" aria-hidden="true"></canvas>
+      <div class="void-lightshaft" id="void-lightshaft" aria-hidden="true"></div>
+
+      <div class="void-corner">
+        <span class="micro-label warm" id="void-label">III / THE ARCHIVE</span>
+        <span class="micro-label" id="void-hint">drag to look around · tap a print</span>
       </div>
 
       <div class="void-stage" id="void-stage">
         <div class="void-world" id="void-world"></div>
       </div>
 
-      <!-- Backlit Silhouette Looking Up At Her Floating Photos -->
-      <div class="observer-wrap" id="observer-wrap" aria-hidden="true">
-        <svg class="observer-svg" viewBox="0 0 300 280" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="rimLeft" x1="65" y1="120" x2="155" y2="265" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#a8d8f5" stop-opacity="0.72" />
-              <stop offset="55%" stop-color="#8cb4d6" stop-opacity="0.2" />
-              <stop offset="100%" stop-color="#05060b" stop-opacity="0" />
-            </linearGradient>
-            <linearGradient id="rimRight" x1="235" y1="110" x2="150" y2="265" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#f2a6b8" stop-opacity="0.68" />
-              <stop offset="55%" stop-color="#b87890" stop-opacity="0.18" />
-              <stop offset="100%" stop-color="#05060b" stop-opacity="0" />
-            </linearGradient>
-            <linearGradient id="bodyShade" x1="150" y1="125" x2="150" y2="280" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#11131d" />
-              <stop offset="40%" stop-color="#06070c" />
-              <stop offset="100%" stop-color="#000000" />
-            </linearGradient>
-            <radialGradient id="crownRim" cx="50%" cy="22%" r="55%">
-              <stop offset="0%" stop-color="#ffe7ef" stop-opacity="0.88" />
-              <stop offset="45%" stop-color="#f2b8c9" stop-opacity="0.22" />
-              <stop offset="100%" stop-color="#000000" stop-opacity="0" />
-            </radialGradient>
-            <radialGradient id="backHalo" cx="50%" cy="52%" r="48%">
-              <stop offset="0%" stop-color="rgba(242,166,184,0.16)" />
-              <stop offset="55%" stop-color="rgba(164,213,245,0.06)" />
-              <stop offset="100%" stop-color="rgba(0,0,0,0)" />
-            </radialGradient>
-          </defs>
-
-          <!-- Soft halo behind shoulders -->
-          <ellipse cx="150" cy="188" rx="130" ry="96" fill="url(#backHalo)" />
-
-          <!-- Torso / Hooded Shoulders -->
-          <path
-            d="M42 280 C48 232, 68 192, 102 174 C118 166, 132 162, 150 162 C168 162, 182 166, 198 174 C232 192, 252 232, 258 280 Z"
-            fill="url(#bodyShade)"
-          />
-          <!-- Left moonlight rim on shoulder -->
-          <path
-            d="M44 278 C50 232, 70 194, 103 175 C116 168, 128 164, 144 163"
-            stroke="url(#rimLeft)"
-            stroke-width="2.1"
-            stroke-linecap="round"
-          />
-          <!-- Right rose rim on shoulder -->
-          <path
-            d="M256 278 C250 232, 230 194, 197 175 C184 168, 172 164, 156 163"
-            stroke="url(#rimRight)"
-            stroke-width="2.1"
-            stroke-linecap="round"
-          />
-          <!-- Subtle collar / hood folds -->
-          <path
-            d="M112 173 C124 190, 176 190, 188 173"
-            stroke="rgba(255,255,255,0.12)"
-            stroke-width="1.2"
-            stroke-linecap="round"
-          />
-
-          <!-- Head (tilts slightly toward focused memory frame) -->
-          <g class="observer-head-group" id="observer-head">
-            <!-- Neck -->
-            <path d="M135 168 L138 148 L162 148 L165 168 Z" fill="#06070c" />
-            <!-- Soft hair/head silhouette slightly tilted upward -->
-            <path
-              d="M117 125 C117 97, 132 82, 150 82 C168 82, 183 97, 183 125 C183 141, 175 154, 165 158 C156 162, 144 162, 135 158 C125 154, 117 141, 117 125 Z"
-              fill="#07080e"
-            />
-            <!-- Backlit rim arc along top crown (looking upward toward the light) -->
-            <path
-              d="M119 120 C120 96, 134 83, 150 83 C166 83, 180 96, 181 120"
-              stroke="url(#crownRim)"
-              stroke-width="2.2"
-              stroke-linecap="round"
-            />
-            <!-- Faint left/right ear-temple rim light -->
-            <path d="M118 124 C118 134, 121 144, 127 151" stroke="rgba(164,213,245,0.34)" stroke-width="1.4" stroke-linecap="round" />
-            <path d="M182 124 C182 134, 179 144, 173 151" stroke="rgba(242,166,184,0.34)" stroke-width="1.4" stroke-linecap="round" />
-          </g>
-        </svg>
+      <!-- Real Photorealistic Backlit Silhouette Photograph -->
+      <div class="observer-figure" id="observer-figure" aria-hidden="true">
+        <img src="assets/observer-silhouette.jpg" alt="" />
       </div>
 
-      <!-- Memory Zoom + Special Message Modal -->
-      <div class="memory-modal" id="memory-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <div class="modal-frame-card" id="modal-frame-card">
-          <div class="modal-frame-media" id="modal-frame-media"></div>
-          <div class="modal-frame-cap">
-            <span class="modal-frame-title" id="modal-title"></span>
-            <span class="modal-frame-date" id="modal-date"></span>
+      <!-- Sharp Exhibition Plate Modal -->
+      <div class="exhibition-modal" id="exhibition-modal" role="dialog" aria-modal="true" aria-labelledby="plate-title">
+        <div class="plate-layout">
+          <div class="plate-photo">
+            <img id="plate-img" src="" alt="" />
           </div>
-        </div>
-        <div class="modal-message-box">
-          <div class="modal-caption" id="modal-caption"></div>
-          <p class="modal-message" id="modal-message"></p>
-          <div class="modal-actions">
-            <button class="btn-ghost" id="modal-prev" type="button">← Prev</button>
-            <button class="btn-primary" id="modal-close" type="button" style="padding:9px 22px;font-size:11px">Back to void</button>
-            <button class="btn-ghost" id="modal-next" type="button">Next →</button>
+          <div class="plate-info">
+            <div class="plate-kicker">
+              <span id="plate-frame"></span>
+              <span id="plate-date"></span>
+            </div>
+            <h2 class="plate-title" id="plate-title"></h2>
+            <p class="plate-message" id="plate-message"></p>
+            <div class="plate-nav">
+              <button class="text-control" id="plate-prev" type="button">← prev</button>
+              <button class="hairline-action" id="plate-close" type="button" style="font-size:10px;padding:3px 0 4px">close</button>
+              <button class="text-control" id="plate-next" type="button">next →</button>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SCENE 4: HAND-HEART + ASCII BOUQUET ==================== -->
-    <section class="scene" id="scene-bloom" data-scene="4">
+    <!-- ==================== REEL III: HAND-HEART -> ASCII BOUQUET ==================== -->
+    <section class="scene" id="scene-bloom" data-scene="3">
       <div class="bloom-shell">
-        <div class="eyebrow" id="bloom-eyebrow"></div>
+        <div class="bloom-head">
+          <span class="micro-label warm" id="bloom-label">IV / FLOWERS</span>
+          <span class="micro-label">35mm / ascii study</span>
+        </div>
 
-        <div class="bloom-stage" id="bloom-stage" role="button" tabindex="0" aria-label="Tap to bloom the flower bouquet">
+        <div class="bloom-stage" id="bloom-stage" role="button" tabindex="0" aria-label="Tap to open bouquet">
           <canvas id="bouquet-canvas"></canvas>
-          <div class="bloom-headline" id="bloom-headline"></div>
+          <div class="bloom-headline" id="bloom-headline">for you, harnoor</div>
 
-          <div class="hand-heart-overlay" id="hand-heart-overlay">
-            <svg class="hand-heart-svg" viewBox="0 0 300 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="handStroke" x1="0" y1="0" x2="300" y2="200" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#a8d8f5" stop-opacity="0.9" />
-                  <stop offset="50%" stop-color="#ffe7ef" stop-opacity="0.95" />
-                  <stop offset="100%" stop-color="#f2a6b8" stop-opacity="0.9" />
-                </linearGradient>
-                <radialGradient id="heartGlow" cx="50%" cy="46%" r="48%">
-                  <stop offset="0%" stop-color="#f2a6b8" stop-opacity="0.58" />
-                  <stop offset="55%" stop-color="#f2a6b8" stop-opacity="0.16" />
-                  <stop offset="100%" stop-color="#f2a6b8" stop-opacity="0" />
-                </radialGradient>
-              </defs>
-
-              <!-- Glowing core heart formed inside hands -->
-              <circle cx="150" cy="102" r="64" fill="url(#heartGlow)" />
-              <g class="heart-pulse-core">
-                <path
-                  d="M150 132 C150 132 108 106 108 79 C108 64 120 54 134 54 C142 54 147 59 150 66 C153 59 158 54 166 54 C180 54 192 64 192 79 C192 106 150 132 150 132 Z"
-                  fill="rgba(242,166,184,0.18)"
-                  stroke="rgba(255,222,232,0.92)"
-                  stroke-width="1.9"
-                  stroke-linejoin="round"
-                />
-              </g>
-
-              <!-- Left curved hand contour forming left half of heart -->
-              <path
-                d="M18 190 C38 158, 56 126, 78 92 C89 75, 102 52, 118 46 C129 42, 141 47, 148 61"
-                stroke="url(#handStroke)"
-                stroke-width="2.1"
-                stroke-linecap="round"
-              />
-              <path
-                d="M72 204 C82 180, 96 158, 112 146 C124 137, 138 134, 150 132"
-                stroke="url(#handStroke)"
-                stroke-width="1.9"
-                stroke-linecap="round"
-              />
-              <path
-                d="M90 100 C98 86, 109 74, 121 71 C130 69, 138 73, 143 80"
-                stroke="rgba(255,255,255,0.42)"
-                stroke-width="1.2"
-                stroke-linecap="round"
-              />
-              <path
-                d="M100 118 C110 108, 122 105, 132 108"
-                stroke="rgba(255,255,255,0.28)"
-                stroke-width="1.1"
-                stroke-linecap="round"
-              />
-
-              <!-- Right curved hand contour forming right half of heart -->
-              <path
-                d="M282 190 C262 158, 244 126, 222 92 C211 75, 198 52, 182 46 C171 42, 159 47, 152 61"
-                stroke="url(#handStroke)"
-                stroke-width="2.1"
-                stroke-linecap="round"
-              />
-              <path
-                d="M228 204 C218 180, 204 158, 188 146 C176 137, 162 134, 150 132"
-                stroke="url(#handStroke)"
-                stroke-width="1.9"
-                stroke-linecap="round"
-              />
-              <path
-                d="M210 100 C202 86, 191 74, 179 71 C170 69, 162 73, 157 80"
-                stroke="rgba(255,255,255,0.42)"
-                stroke-width="1.2"
-                stroke-linecap="round"
-              />
-              <path
-                d="M200 118 C190 108, 178 105, 168 108"
-                stroke="rgba(255,255,255,0.28)"
-                stroke-width="1.1"
-                stroke-linecap="round"
-              />
-
-              <!-- Delicate sparkles -->
-              <circle cx="150" cy="40" r="1.8" fill="#ffeaf0" opacity="0.8" />
-              <circle cx="84" cy="56" r="1.4" fill="#a8d8f5" opacity="0.7" />
-              <circle cx="216" cy="56" r="1.4" fill="#f2a6b8" opacity="0.7" />
-              <circle cx="150" cy="156" r="1.5" fill="#fff" opacity="0.65" />
-            </svg>
-            <div class="bloom-tap-label" id="bloom-prompt">Tap the heart to let it bloom</div>
+          <div class="hands-photo-wrap" id="hands-photo-wrap">
+            <img src="assets/hand-heart.jpg" alt="Hands forming a heart in shadow" />
+            <div class="bloom-tap" id="bloom-prompt">tap to open</div>
           </div>
         </div>
 
-        <div class="bloom-controls">
-          <button class="btn-ghost" id="btn-bloom-bouquet" type="button">Bouquet</button>
-          <button class="btn-ghost" id="btn-bloom-hands" type="button">Hand Heart</button>
-          <button class="btn-ghost" id="btn-bloom-replay" type="button">↻ Replay</button>
-          <button class="btn-ghost" id="btn-bloom-code" type="button">&lt;/&gt;</button>
+        <div class="bloom-foot">
+          <p class="bloom-copy" id="bloom-msg-text"></p>
+          <div class="bloom-actions">
+            <button class="text-control" id="btn-bloom-bouquet" type="button">bouquet</button>
+            <button class="text-control" id="btn-bloom-hands" type="button">hands</button>
+            <button class="text-control" id="btn-bloom-replay" type="button">replay</button>
+            <button class="text-control" id="btn-bloom-code" type="button">code</button>
+          </div>
         </div>
 
-        <div class="bloom-message" id="bloom-message">
-          <p id="bloom-msg-text"></p>
-          <div class="sub" id="bloom-sub-text"></div>
-        </div>
-
-        <pre class="code-whisper" id="code-whisper"><code># golden-angle roses + stargazer lilies + morpho wake
+        <pre class="code-whisper" id="code-whisper"><code># golden-angle roses · stargazer lilies · morpho wake
 GOLDEN = 2.399963229728653
 for k in range(petals):
     angle = GOLDEN * k + u * span
-    pos = origin + local @ flower_frame(axis, spin)
-# folded out of code, for Harnoor Kaur</code></pre>
+    pos = origin + local @ flower_frame(axis, spin)</code></pre>
       </div>
     </section>
 
-    <!-- ==================== SCENE 5: WORD-ASCII & SKETCH REVEAL ==================== -->
-    <section class="scene" id="scene-ascii" data-scene="5">
+    <!-- ==================== REEL IV: WORD-ASCII & SKETCH STUDY ==================== -->
+    <section class="scene" id="scene-ascii" data-scene="4">
       <div class="ascii-shell">
-        <div class="eyebrow" id="ascii-eyebrow"></div>
-        <h2 class="scene-title" id="ascii-title" style="margin-bottom:8px;font-size:clamp(24px,5.6vw,34px)"></h2>
-        <p class="lead" id="ascii-subtitle" style="font-size:13.5px;max-width:460px"></p>
+        <div class="ascii-head">
+          <span class="micro-label warm" id="ascii-label">V / TYPE STUDY</span>
+          <span class="micro-label">live render</span>
+        </div>
 
-        <div class="ascii-toolbar">
-          <button class="btn-ghost active" id="ascii-mode-words" type="button">Word Art</button>
-          <button class="btn-ghost" id="ascii-mode-sketch" type="button">Sketch Reveal</button>
-          <select id="ascii-palette" aria-label="Color palette">
-            <option value="rose">Soft Rose</option>
-            <option value="cyan">Starlight Cyan</option>
-            <option value="color">True Color</option>
-            <option value="silver">Pure Silver</option>
-          </select>
-          <input type="text" id="ascii-words-input" placeholder="Custom words..." aria-label="Custom words for portrait" />
+        <div class="ascii-bar">
+          <div class="ascii-bar-group">
+            <button class="text-control active" id="ascii-mode-words" type="button">word art</button>
+            <button class="text-control" id="ascii-mode-sketch" type="button">sketch</button>
+            <select id="ascii-palette" aria-label="Color tone">
+              <option value="bone">archival silver</option>
+              <option value="rose">dusty rose</option>
+              <option value="tungsten">warm tungsten</option>
+              <option value="color">true tone</option>
+            </select>
+          </div>
+          <input type="text" id="ascii-words-input" placeholder="custom words" aria-label="Custom words" />
         </div>
 
         <div class="ascii-frame">
           <canvas id="ascii-canvas"></canvas>
         </div>
 
-        <div class="ascii-actions">
-          <label class="btn-ghost">
-            Try a photo
-            <input type="file" id="ascii-file-input" accept="image/*" />
-          </label>
-          <button class="btn-ghost" id="ascii-replay" type="button">↻ Replay Sweep</button>
-          <button class="btn-ghost" id="ascii-save" type="button">Save HD PNG</button>
+        <div class="ascii-foot">
+          <p class="ascii-note" id="ascii-subtitle"></p>
+          <div class="ascii-bar-group">
+            <label class="text-control" style="cursor:pointer">
+              upload photo
+              <input type="file" id="ascii-file-input" accept="image/*" />
+            </label>
+            <button class="text-control" id="ascii-replay" type="button">replay</button>
+            <button class="text-control" id="ascii-save" type="button">save png</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SCENE 6: MOMENTS, VOICE NOTE & CLOSING ==================== -->
-    <section class="scene" id="scene-final" data-scene="6">
+    <!-- ==================== REEL V: FOR TODAY & END SLATE ==================== -->
+    <section class="scene" id="scene-final" data-scene="5">
       <div class="final-shell">
-        <div class="eyebrow" id="final-eyebrow" style="margin-bottom:0"></div>
-        <h2 class="scene-title" id="final-title" style="margin-bottom:2px"></h2>
-
-        <!-- Across-the-day pacing cards -->
-        <div class="moments-card">
-          <div class="moment-tabs" id="moment-tabs"></div>
-          <div class="moment-time" id="moment-time"></div>
-          <p class="moment-text" id="moment-text"></p>
-          <a class="song-link" id="song-link" href="#" target="_blank" rel="noopener noreferrer" style="display:none">
-            <span>♪</span>
-            <span id="song-link-text"></span>
-          </a>
+        <div class="final-header">
+          <h2 class="final-title" id="final-title">take today easy</h2>
+          <span class="micro-label warm" id="final-label">VI / FOR TODAY</span>
         </div>
 
-        <!-- Recorded Voice Note Slot -->
-        <div class="voice-card" id="voice-card">
-          <div class="voice-row">
-            <button class="voice-play-btn" id="voice-play-btn" type="button" aria-label="Play voice note">▶</button>
-            <div class="voice-info">
-              <div class="voice-title" id="voice-title"></div>
-              <div class="voice-sub" id="voice-sub"></div>
+        <div class="day-grid" id="day-grid"></div>
+
+        <!-- Minimal Tape Voice Note Bar -->
+        <div class="tape-bar">
+          <button class="tape-play" id="voice-play-btn" type="button" aria-label="Play voice note">▶</button>
+          <div class="tape-mid">
+            <div class="tape-top">
+              <span class="micro-label" id="voice-title">voice note</span>
+              <span class="micro-label" id="voice-sub"></span>
             </div>
-            <div class="voice-bars" aria-hidden="true">
-              <span class="voice-bar" style="animation-delay:0s"></span>
-              <span class="voice-bar" style="animation-delay:0.15s"></span>
-              <span class="voice-bar" style="animation-delay:0.3s"></span>
-              <span class="voice-bar" style="animation-delay:0.1s"></span>
-              <span class="voice-bar" style="animation-delay:0.25s"></span>
+            <div class="tape-track" id="voice-progress">
+              <div class="tape-fill" id="voice-progress-fill"></div>
             </div>
           </div>
-          <div class="voice-progress" id="voice-progress">
-            <div class="voice-progress-fill" id="voice-progress-fill"></div>
-          </div>
-          <div class="voice-placeholder" id="voice-placeholder" style="display:none"></div>
+          <span class="tape-time" id="voice-time">--:--</span>
           <audio id="voice-audio" preload="metadata"></audio>
         </div>
 
-        <!-- Quiet Closing Note -->
-        <div class="closing-card">
-          <p id="closing-message"></p>
-          <div class="closing-sign" id="closing-sign"></div>
+        <div class="end-slate">
+          <div>
+            <p class="end-copy" id="closing-message"></p>
+            <div class="end-sign" id="closing-sign"></div>
+          </div>
+          <div class="end-links">
+            <a class="hairline-action" id="song-link" href="#" target="_blank" rel="noopener noreferrer" style="display:none">♪ listen</a>
+            <button class="text-control" id="btn-replay-all" type="button">replay from start</button>
+          </div>
         </div>
-
-        <button class="btn-primary" id="btn-replay-all" type="button">↻ Replay from the beginning</button>
       </div>
     </section>
   </main>
 
-  <!-- Minimal Bottom Navigation -->
-  <footer class="chrome-bottom hidden" id="chrome-bottom">
-    <button class="nav-pill" id="nav-prev" type="button">← Back</button>
-    <button class="nav-pill nav-next" id="nav-next" type="button">Continue →</button>
+  <!-- Minimal Bare Bottom Navigation -->
+  <footer class="bottombar hidden" id="bottombar">
+    <button class="rail-btn" id="nav-prev" type="button">← prev</button>
+    <button class="rail-btn" id="nav-next" type="button">next →</button>
   </footer>
 
-  <!-- Hidden Customize Mode (activated ONLY via ?customize=1) -->
-  <button class="customize-fab" id="customize-fab" type="button">✎ Customize</button>
-  <aside class="customize-drawer" id="customize-drawer" aria-label="Customize messages and photos">
+  <!-- Hidden Customize Panel (?customize=1 only) -->
+  <button class="customize-fab" id="customize-fab" type="button">edit config</button>
+  <aside class="customize-drawer" id="customize-drawer" aria-label="Edit configuration">
     <div class="drawer-head">
-      <h3>Customize Micro-Site</h3>
-      <button class="icon-btn" id="drawer-close" type="button" aria-label="Close">✕</button>
+      <span class="micro-label warm">customize</span>
+      <button class="text-control" id="drawer-close" type="button">close</button>
     </div>
     <div class="drawer-body" id="drawer-body"></div>
     <div class="drawer-foot">
-      <button class="btn-ghost" id="drawer-apply" type="button">Preview</button>
-      <button class="btn-primary" id="drawer-download" type="button" style="padding:10px 14px;font-size:11px">Download config.js</button>
+      <button class="text-control" id="drawer-apply" type="button">preview</button>
+      <button class="hairline-action" id="drawer-download" type="button" style="font-size:10px">download config.js</button>
     </div>
   </aside>
 
