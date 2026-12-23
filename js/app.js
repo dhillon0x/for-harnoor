@@ -3,7 +3,7 @@
    Tape Player, Ambient Audio & ?customize=1 Editor
    ========================================================================= */
 (function () {
-  const ROMANS = ["I", "II", "III", "IV", "V", "VI"];
+  const ROMANS = ["I", "II", "III", "IV", "V"];
   const scenes = Array.from(document.querySelectorAll(".scene"));
   const reelNav = document.getElementById("reel-index");
   const bottomBar = document.getElementById("bottombar");
@@ -38,7 +38,6 @@
 
     if (window.VoidScene) window.VoidScene.setActive(idx === 2);
     if (window.BloomScene) window.BloomScene.setActive(idx === 3);
-    if (window.AsciiScene) window.AsciiScene.setActive(idx === 4);
   }
 
   document.getElementById("btn-begin").addEventListener("click", () => goTo(1));
@@ -119,7 +118,7 @@
 
     // Closing Scene
     const cl = c.closingScene;
-    document.getElementById("final-label").textContent = `VI / ${cl.label || "FOR TODAY"}`;
+    document.getElementById("final-label").textContent = `V / ${cl.label || "FOR TODAY"}`;
     document.getElementById("final-title").textContent = cl.title || "";
     document.getElementById("closing-message").textContent = cl.closingMessage || "";
     document.getElementById("closing-sign").textContent = c.senderName || c.dateLabel || "";
@@ -246,7 +245,6 @@
       { key: "notes.1.text", label: "note 02", type: "textarea" },
       { key: "notes.1.whisperText", label: "hidden whisper", type: "textarea" },
       { key: "bloomScene.message", label: "flowers caption", type: "textarea" },
-      { key: "asciiScene.words", label: "word-art text", type: "input" },
       { key: "closingScene.song.url", label: "song link url", type: "input" },
       { key: "closingScene.voiceNote.url", label: "voice note url", type: "input" },
       { key: "closingScene.closingMessage", label: "closing line", type: "textarea" },
@@ -289,7 +287,6 @@
       hydrate();
       if (window.VoidScene) window.VoidScene.refresh();
       if (window.BloomScene) window.BloomScene.refresh();
-      if (window.AsciiScene) window.AsciiScene.refresh();
     };
     document.getElementById("customize-fab").addEventListener("click", () => drawer.classList.add("open"));
     document.getElementById("drawer-close").addEventListener("click", () => drawer.classList.remove("open"));
@@ -307,5 +304,4 @@
   hydrate();
   if (window.VoidScene) window.VoidScene.init();
   if (window.BloomScene) window.BloomScene.init();
-  if (window.AsciiScene) window.AsciiScene.init();
 })();
