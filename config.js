@@ -12,7 +12,7 @@
 window.SITE_CONFIG = {
   recipientName: "Harnoor Kaur",
   senderName: "", // optional sign-off, e.g. "— harpinder"
-  dateLabel: "23 · 12 · 2026",
+  dateLabel: "26 · 12 · 2026",
 
   intro: {
     slate: "REEL 01 — FOR HARNOOR",
@@ -101,15 +101,6 @@ window.SITE_CONFIG = {
     prompt: "tap to open",
     headline: "for you, harnoor",
     message: "since i couldn't hand you real flowers today, i kept the ones i made in code — with the butterfly still orbiting.",
-  },
-
-  asciiScene: {
-    label: "TYPE STUDY",
-    subtitle: "drawn out of your name. you can also drop any photo below — it stays only on your phone.",
-    image: "assets/memory-03-rose.jpg", // Replace with "photos/portrait.jpg"
-    words: "HARNOOR KAUR  ",
-    quoteLine1: "out of all the noise,",
-    quoteLine2: "some people just feel quiet.",
   },
 
   closingScene: {
