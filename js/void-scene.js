@@ -1,10 +1,9 @@
 /* =========================================================================
-   PROCEDURAL 35MM FILM GRAIN + THE VOID (Real Silhouette + 3D Film Prints)
+   PROCEDURAL 35MM FILM GRAIN + THE VOID (Real Silhouette, 6 Hero Prints,
+   Full 16-Photo + 3-Video Contact Sheet & Exhibition Plate Viewer)
    ========================================================================= */
 (function () {
-  // -------------------------------------------------------------------------
-  // 1. Authentic 35mm silver-halide film grain (~16 fps organic jitter)
-  // -------------------------------------------------------------------------
+  // 1. Organic 35mm film grain (~16 fps)
   const grainCanvas = document.getElementById("grain-canvas");
   const gCtx = grainCanvas.getContext("2d");
   const tile = document.createElement("canvas");
@@ -12,19 +11,12 @@
   tile.height = 256;
   const tCtx = tile.getContext("2d");
   const tileData = tCtx.createImageData(256, 256);
-
-  function buildNoiseTile() {
-    const d = tileData.data;
-    for (let i = 0; i < d.length; i += 4) {
-      const v = (Math.random() * 255) | 0;
-      d[i] = v;
-      d[i + 1] = v;
-      d[i + 2] = v;
-      d[i + 3] = 255;
-    }
-    tCtx.putImageData(tileData, 0, 0);
+  for (let i = 0; i < tileData.data.length; i += 4) {
+    const v = (Math.random() * 255) | 0;
+    tileData.data[i] = tileData.data[i + 1] = tileData.data[i + 2] = v;
+    tileData.data[i + 3] = 255;
   }
-  buildNoiseTile();
+  tCtx.putImageData(tileData, 0, 0);
 
   let gW = 0, gH = 0;
   function resizeGrain() {
@@ -37,26 +29,22 @@
   window.addEventListener("resize", resizeGrain);
 
   let lastGrain = 0;
-  function tickGrain(now) {
+  (function tickGrain(now) {
     if (now - lastGrain > 62) {
       lastGrain = now;
       const ox = -((Math.random() * 256) | 0);
       const oy = -((Math.random() * 256) | 0);
-      const pat = gCtx.createPattern(tile, "repeat");
       gCtx.save();
       gCtx.clearRect(0, 0, gW, gH);
       gCtx.translate(ox, oy);
-      gCtx.fillStyle = pat;
+      gCtx.fillStyle = gCtx.createPattern(tile, "repeat");
       gCtx.fillRect(-ox, -oy, gW, gH);
       gCtx.restore();
     }
     requestAnimationFrame(tickGrain);
-  }
-  requestAnimationFrame(tickGrain);
+  })(0);
 
-  // -------------------------------------------------------------------------
-  // 2. Void Scene — Floating 35mm Film Prints & Real Backlit Silhouette
-  // -------------------------------------------------------------------------
+  // 2. Void Scene & Full Contact Sheet
   const sceneEl = document.getElementById("scene-void");
   const voidCanvas = document.getElementById("void-canvas");
   const vCtx = voidCanvas.getContext("2d");
@@ -65,8 +53,15 @@
   const lightshaft = document.getElementById("void-lightshaft");
   const observer = document.getElementById("observer-figure");
 
+  const rollOverlay = document.getElementById("roll-overlay");
+  const rollPhotoGrid = document.getElementById("roll-photo-grid");
+  const rollVideoGrid = document.getElementById("roll-video-grid");
+  const rollCount = document.getElementById("roll-count");
+
   const modal = document.getElementById("exhibition-modal");
   const plateImg = document.getElementById("plate-img");
+  const plateVideo = document.getElementById("plate-video");
+  const plateRotate = document.getElementById("plate-rotate");
   const plateFrame = document.getElementById("plate-frame");
   const plateDate = document.getElementById("plate-date");
   const plateTitle = document.getElementById("plate-title");
@@ -74,15 +69,15 @@
 
   let vW = 0, vH = 0, vDpr = 1;
   let dust = [];
+  let allMemories = [];
   let prints = [];
   let seen = new Set();
-  let focusedIdx = -1;
+  let focusedAllIdx = -1;
+  let currentRotation = 0;
   let isActive = false;
   let rafId = null;
 
-  // Cinematic camera inertia
-  let targetRotY = 0, targetRotX = 0;
-  let curRotY = 0, curRotX = 0;
+  let targetRotY = 0, targetRotX = 0, curRotY = 0, curRotX = 0;
   let dragging = false, sx = 0, sy = 0, brY = 0, brX = 0, moveDist = 0;
 
   function getLayout(count, width, height) {
@@ -109,6 +104,12 @@
       { x:  378 * kx, y:  -20 * ky, z: -55, r:  5.2 },
       { x:    0,      y:  124 * ky, z:  42, r: -1.1 },
     ].slice(0, count);
+  }
+
+  function escapeHtml(s) {
+    return String(s || "").replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+    }[c]));
   }
 
   function resizeVoid() {
@@ -141,45 +142,58 @@
     observer.style.setProperty("--lean-rot", `${(clamped * 0.14).toFixed(2)}deg`);
   }
 
-  function escapeHtml(s) {
-    return String(s || "").replace(/[&<>"']/g, (c) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-    }[c]));
+  function applyVideoRotation() {
+    const deg = ((currentRotation % 360) + 360) % 360;
+    const isSideways = deg === 90 || deg === 270;
+    plateVideo.style.transform = deg ? `rotate(${deg}deg)` : "none";
+    plateVideo.style.maxHeight = isSideways ? "320px" : "56vh";
+    plateVideo.style.maxWidth = isSideways ? "52vh" : "100%";
   }
 
-  function buildPrints() {
+  function buildAll() {
     const cfg = window.SITE_CONFIG.voidScene;
+    allMemories = cfg.memories || [];
     document.getElementById("void-label").textContent = `III / ${cfg.label || "THE ARCHIVE"}`;
     document.getElementById("void-hint").textContent = cfg.hint || "";
 
-    worldEl.innerHTML = "";
-    const memories = cfg.memories || [];
-    const layout = getLayout(memories.length, sceneEl.clientWidth || window.innerWidth, sceneEl.clientHeight || window.innerHeight);
+    const imgCount = allMemories.filter((m) => m.type !== "video").length;
+    const vidCount = allMemories.filter((m) => m.type === "video").length;
+    document.getElementById("btn-open-roll").textContent = `full roll (${imgCount} · ${vidCount})`;
+    rollCount.textContent = `FULL ROLL — ${imgCount} STILLS · ${vidCount} CLIPS`;
 
-    prints = memories.map((mem, idx) => {
+    // 1. Build 6 Hero Floating Prints in The Void
+    const featured = allMemories
+      .map((mem, allIdx) => ({ mem, allIdx }))
+      .filter(({ mem }) => mem.featured && mem.type !== "video")
+      .slice(0, 6);
+    const heroList = featured.length ? featured : allMemories.slice(0, 6).map((mem, allIdx) => ({ mem, allIdx }));
+
+    worldEl.innerHTML = "";
+    const layout = getLayout(heroList.length, sceneEl.clientWidth || window.innerWidth, sceneEl.clientHeight || window.innerHeight);
+
+    prints = heroList.map(({ mem, allIdx }, idx) => {
       const el = document.createElement("button");
       el.type = "button";
       el.className = "memory-print" + (seen.has(mem.id) ? " seen" : "");
-      el.setAttribute("aria-label", `Open print ${mem.frame || idx + 1}: ${mem.title}`);
+      el.setAttribute("aria-label", `Open ${mem.title}`);
       el.innerHTML = `
-        <div class="print-photo"><img src="${escapeHtml(mem.image)}" alt="${escapeHtml(mem.title)}" loading="eager" /></div>
+        <div class="print-photo"><img src="${escapeHtml(mem.src || mem.image)}" alt="${escapeHtml(mem.title)}" loading="eager" /></div>
         <div class="print-meta">
           <span class="print-title">${escapeHtml(mem.title)}</span>
           <span class="print-code">${escapeHtml(mem.frame || String(idx + 1).padStart(2, "0"))}</span>
         </div>`;
 
       el.addEventListener("pointerenter", () => {
-        if (focusedIdx !== -1) return;
-        const g = (prints[idx].base.x / Math.max(200, vW * 0.4)) * 20;
-        setObserverGaze(g);
+        if (focusedAllIdx !== -1) return;
+        setObserverGaze((prints[idx].base.x / Math.max(200, vW * 0.4)) * 20);
       });
       el.addEventListener("pointerup", () => {
-        if (moveDist < 10) openPrint(idx);
+        if (moveDist < 10) openItem(allIdx);
       });
       el.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          openPrint(idx);
+          openItem(allIdx);
         }
       });
 
@@ -187,54 +201,120 @@
       return {
         el,
         mem,
+        allIdx,
         base: layout[idx] || { x: 0, y: -120, z: 0, r: 0 },
         ph: idx * 1.3 + 0.5,
       };
     });
+
+    // 2. Build Full Contact Sheet Grid (all 16 photos + 3 videos)
+    rollPhotoGrid.innerHTML = "";
+    rollVideoGrid.innerHTML = "";
+    allMemories.forEach((mem, allIdx) => {
+      const cell = document.createElement("button");
+      cell.type = "button";
+      cell.className = "roll-cell";
+      if (mem.type === "video") {
+        cell.innerHTML = `
+          <div class="roll-thumb" style="aspect-ratio:4/5">
+            <video src="${escapeHtml(mem.src)}#t=0.4" muted playsinline preload="metadata" style="${mem.rotate ? `transform:rotate(${mem.rotate}deg) scale(1.35)` : ''}"></video>
+            <span class="roll-play-badge">PLAY</span>
+          </div>
+          <div class="roll-cell-meta">
+            <span class="print-title">${escapeHtml(mem.title)}</span>
+            <span class="print-code">${escapeHtml(mem.frame)}</span>
+          </div>`;
+        rollVideoGrid.appendChild(cell);
+      } else {
+        cell.innerHTML = `
+          <div class="roll-thumb">
+            <img src="${escapeHtml(mem.src || mem.image)}" alt="${escapeHtml(mem.title)}" loading="lazy" />
+          </div>
+          <div class="roll-cell-meta">
+            <span class="print-title">${escapeHtml(mem.title)}</span>
+            <span class="print-code">${escapeHtml(mem.frame)}</span>
+          </div>`;
+        rollPhotoGrid.appendChild(cell);
+      }
+      cell.addEventListener("click", () => openItem(allIdx));
+    });
   }
 
-  function openPrint(idx) {
-    const item = prints[idx];
-    if (!item) return;
-    focusedIdx = idx;
-    seen.add(item.mem.id);
-    item.el.classList.add("seen");
-
-    prints.forEach((p, i) => p.el.classList.toggle("dimmed", i !== idx));
+  function openItem(allIdx) {
+    const mem = allMemories[allIdx];
+    if (!mem) return;
+    focusedAllIdx = allIdx;
+    seen.add(mem.id);
+    prints.forEach((p) => {
+      if (p.mem.id === mem.id) p.el.classList.add("seen");
+      p.el.classList.toggle("dimmed", p.allIdx !== allIdx);
+    });
     sceneEl.classList.add("has-focus");
 
-    plateImg.src = item.mem.image;
-    plateImg.alt = item.mem.title || "";
-    plateFrame.textContent = `FRAME ${item.mem.frame || String(idx + 1).padStart(2, "0")}`;
-    plateDate.textContent = item.mem.date || item.mem.caption || "";
-    plateTitle.textContent = item.mem.title || "";
-    plateMsg.textContent = item.mem.message || "";
-    modal.classList.add("open");
+    plateVideo.pause();
+    if (mem.type === "video") {
+      plateImg.style.display = "none";
+      plateVideo.style.display = "block";
+      plateRotate.style.display = "inline-block";
+      plateVideo.src = mem.src;
+      currentRotation = mem.rotate || 0;
+      applyVideoRotation();
+    } else {
+      plateVideo.removeAttribute("src");
+      plateVideo.load();
+      plateVideo.style.display = "none";
+      plateRotate.style.display = "none";
+      plateImg.style.display = "block";
+      plateImg.src = mem.src || mem.image;
+      plateImg.alt = mem.title || "";
+    }
 
-    setObserverGaze((item.base.x / Math.max(200, vW * 0.4)) * 20);
+    plateFrame.textContent = mem.frame || `FRAME ${allIdx + 1}`;
+    plateDate.textContent = mem.date || "";
+    plateTitle.textContent = mem.title || "";
+    plateMsg.textContent = mem.message || "";
+    plateMsg.style.display = mem.message ? "block" : "none";
+    modal.classList.add("open");
   }
 
-  function closePrint() {
-    focusedIdx = -1;
+  function closeItem() {
+    focusedAllIdx = -1;
+    plateVideo.pause();
     modal.classList.remove("open");
-    sceneEl.classList.remove("has-focus");
+    sceneEl.scrollTop = 0;
+    if (!rollOverlay.classList.contains("open")) {
+      sceneEl.classList.remove("has-focus");
+    }
     prints.forEach((p) => p.el.classList.remove("dimmed"));
   }
 
-  document.getElementById("plate-close").addEventListener("click", closePrint);
-  document.getElementById("plate-prev").addEventListener("click", () => {
-    if (!prints.length) return;
-    openPrint((focusedIdx - 1 + prints.length) % prints.length);
+  document.getElementById("btn-open-roll").addEventListener("click", () => {
+    rollOverlay.classList.add("open");
+    sceneEl.classList.add("has-focus");
   });
-  document.getElementById("plate-next").addEventListener("click", () => {
-    if (!prints.length) return;
-    openPrint((focusedIdx + 1) % prints.length);
-  });
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) closePrint();
+  document.getElementById("roll-close").addEventListener("click", () => {
+    rollOverlay.classList.remove("open");
+    sceneEl.scrollTop = 0;
+    if (focusedAllIdx === -1) sceneEl.classList.remove("has-focus");
   });
 
-  // Heavy cinematic drag + subtle cursor drift
+  document.getElementById("plate-close").addEventListener("click", closeItem);
+  document.getElementById("plate-prev").addEventListener("click", () => {
+    if (!allMemories.length) return;
+    openItem((focusedAllIdx - 1 + allMemories.length) % allMemories.length);
+  });
+  document.getElementById("plate-next").addEventListener("click", () => {
+    if (!allMemories.length) return;
+    openItem((focusedAllIdx + 1) % allMemories.length);
+  });
+  plateRotate.addEventListener("click", () => {
+    currentRotation += 90;
+    applyVideoRotation();
+  });
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeItem();
+  });
+
   stageEl.addEventListener("pointerdown", (e) => {
     dragging = true;
     sx = e.clientX;
@@ -244,7 +324,7 @@
     moveDist = 0;
   });
   window.addEventListener("pointermove", (e) => {
-    if (!isActive || focusedIdx !== -1) return;
+    if (!isActive || focusedAllIdx !== -1 || rollOverlay.classList.contains("open")) return;
     if (dragging) {
       const dx = e.clientX - sx;
       const dy = e.clientY - sy;
@@ -260,15 +340,12 @@
       setObserverGaze(nx * 14);
     }
   });
-  window.addEventListener("pointerup", () => {
-    dragging = false;
-  });
+  window.addEventListener("pointerup", () => { dragging = false; });
 
   function tick(now) {
     if (!isActive) return;
     const t = now / 1000;
 
-    // Subtle warm suspended dust motes drifting across the projector shaft
     vCtx.clearRect(0, 0, vW, vH);
     for (let i = 0; i < dust.length; i++) {
       const d = dust[i];
@@ -287,7 +364,6 @@
       vCtx.fill();
     }
 
-    // Lerp camera inertia
     curRotY += (targetRotY - curRotY) * 0.05;
     curRotX += (targetRotX - curRotX) * 0.05;
 
@@ -309,7 +385,7 @@
       const rxx = -curRotX * 0.4 + Math.sin(t * 0.4 + p.ph) * 1.8;
 
       p.el.style.zIndex = String(Math.round(50 + rz));
-      if (focusedIdx === -1) {
+      if (focusedAllIdx === -1) {
         const blurPx = rz < -15 ? Math.min(1.5, Math.abs(rz + 15) / 60) : 0;
         p.el.style.filter = blurPx > 0.1 ? `blur(${blurPx.toFixed(2)}px)` : "none";
         p.el.style.opacity = String(Math.max(0.56, Math.min(0.98, 0.78 + rz / 380)));
@@ -323,14 +399,8 @@
   }
 
   window.VoidScene = {
-    init() {
-      buildPrints();
-      resizeVoid();
-    },
-    refresh() {
-      buildPrints();
-      resizeVoid();
-    },
+    init() { buildAll(); resizeVoid(); },
+    refresh() { buildAll(); resizeVoid(); },
     setActive(active) {
       isActive = active;
       if (active) {
@@ -338,18 +408,17 @@
         if (rafId) cancelAnimationFrame(rafId);
         rafId = requestAnimationFrame(tick);
       } else {
-        closePrint();
-        if (rafId) {
-          cancelAnimationFrame(rafId);
-          rafId = null;
-        }
+        closeItem();
+        rollOverlay.classList.remove("open");
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
       }
     },
-    closeModal: closePrint,
-    isModalOpen: () => modal.classList.contains("open"),
+    closeModal() {
+      if (modal.classList.contains("open")) closeItem();
+      else rollOverlay.classList.remove("open");
+    },
+    isModalOpen: () => modal.classList.contains("open") || rollOverlay.classList.contains("open"),
   };
 
-  window.addEventListener("resize", () => {
-    if (isActive) resizeVoid();
-  });
+  window.addEventListener("resize", () => { if (isActive) resizeVoid(); });
 })();
