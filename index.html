@@ -8,7 +8,7 @@
   <title>for harnoor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -25,8 +25,28 @@
   </header>
 
   <main class="app">
+    <!-- ==================== PAGE 0: BIRTHDAY FLOWER SHOWER ==================== -->
+    <section class="scene active" id="scene-celebrate" data-scene="0">
+      <canvas id="flower-rain-canvas" aria-hidden="true"></canvas>
+      <div class="celebrate-stage" id="celebrate-tap" aria-label="Tap to shower flowers">
+        <div class="celebrate-pre">
+          <div class="wax-dot celebrate-wax" aria-hidden="true"></div>
+          <div class="celebrate-hand">for harnoor</div>
+          <button class="open-btn celebrate-start-btn" type="button">tap here</button>
+          <div class="quiet-hint" style="margin-top:12px">click anywhere</div>
+        </div>
+
+        <div class="celebrate-reveal" aria-live="polite">
+          <div class="celebrate-date" id="celebrate-date">26 december 2026</div>
+          <h1 class="celebrate-bold">HAPPY<br />BIRTHDAY</h1>
+          <div class="celebrate-name" id="celebrate-name">Harnoor Kaur</div>
+          <button class="open-btn celebrate-continue" id="btn-celebrate-continue" type="button">continue to explore →</button>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== PAGE 1: COVER LETTER ==================== -->
-    <section class="scene active" id="scene-intro" data-scene="0">
+    <section class="scene" id="scene-intro" data-scene="1">
       <div class="cover-wrap">
         <div class="cover-card">
           <div class="wax-dot" aria-hidden="true"></div>
@@ -48,14 +68,14 @@
     </section>
 
     <!-- ==================== PAGE 2: NOTES ==================== -->
-    <section class="scene" id="scene-notes" data-scene="1">
+    <section class="scene" id="scene-notes" data-scene="2">
       <div class="letter-sheet">
         <div class="notes-grid" id="notes-grid"></div>
       </div>
     </section>
 
     <!-- ==================== PAGE 3: MEMORIES ==================== -->
-    <section class="scene" id="scene-void" data-scene="2">
+    <section class="scene" id="scene-void" data-scene="3">
       <div class="void-eyes-bg" aria-hidden="true">
         <img id="void-eyes-img" src="photos/p05.jpg" alt="" />
       </div>
@@ -119,7 +139,7 @@
     </section>
 
     <!-- ==================== PAGE 4: FLOWERS ==================== -->
-    <section class="scene" id="scene-bloom" data-scene="3">
+    <section class="scene" id="scene-bloom" data-scene="4">
       <div class="bloom-shell">
         <div class="bloom-head">
           <span class="hand-label" id="bloom-label">flowers for you</span>
@@ -155,7 +175,7 @@ for k in range(petals):
     </section>
 
     <!-- ==================== PAGE 5: FOR TODAY & CLOSING LETTER ==================== -->
-    <section class="scene" id="scene-final" data-scene="4">
+    <section class="scene" id="scene-final" data-scene="5">
       <div class="final-shell">
         <div class="final-header">
           <h2 class="final-title" id="final-title">take today easy</h2>
@@ -215,6 +235,7 @@ for k in range(petals):
   </aside>
 
   <script src="config.js"></script>
+  <script src="js/celebrate-scene.js"></script>
   <script src="js/void-scene.js"></script>
   <script src="js/bloom-scene.js"></script>
   <script src="js/app.js"></script>
