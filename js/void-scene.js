@@ -155,6 +155,10 @@
     allMemories = cfg.memories || [];
     document.getElementById("void-label").textContent = `III / ${cfg.label || "THE ARCHIVE"}`;
     document.getElementById("void-hint").textContent = cfg.hint || "";
+    const eyesImg = document.getElementById("void-eyes-img");
+    if (eyesImg && cfg.backgroundImage) eyesImg.src = cfg.backgroundImage;
+    const bottomQuote = document.getElementById("void-bottom-quote");
+    if (bottomQuote) bottomQuote.textContent = cfg.bottomQuote || "";
 
     const imgCount = allMemories.filter((m) => m.type !== "video").length;
     const vidCount = allMemories.filter((m) => m.type === "video").length;
