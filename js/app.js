@@ -1,54 +1,44 @@
 /* =========================================================================
-   APP CONTROLLER — Scene Routing, Content Hydration, Ambient Sound,
-   Voice Note Player, Day Moments & ?customize=1 Live Studio Drawer
+   APP CONTROLLER — Editorial Reel Navigation, Content Hydration,
+   Tape Player, Ambient Audio & ?customize=1 Editor
    ========================================================================= */
 (function () {
+  const ROMANS = ["I", "II", "III", "IV", "V", "VI"];
   const scenes = Array.from(document.querySelectorAll(".scene"));
-  const dotsNav = document.getElementById("progress-dots");
-  const bottomChrome = document.getElementById("chrome-bottom");
+  const reelNav = document.getElementById("reel-index");
+  const bottomBar = document.getElementById("bottombar");
   const navPrev = document.getElementById("nav-prev");
   const navNext = document.getElementById("nav-next");
   const soundBtn = document.getElementById("sound-toggle");
-  const soundIcon = document.getElementById("sound-icon");
 
   let current = 0;
-  let maxVisited = 0;
 
-  // Build progress dots
-  dotsNav.innerHTML = "";
-  const dots = scenes.map((_, idx) => {
+  reelNav.innerHTML = "";
+  const reelLinks = scenes.map((_, idx) => {
     const b = document.createElement("button");
     b.type = "button";
-    b.className = "progress-dot" + (idx === 0 ? " active" : "");
-    b.setAttribute("aria-label", `Go to chapter ${idx + 1}`);
+    b.className = "reel-link" + (idx === 0 ? " active" : "");
+    b.textContent = ROMANS[idx] || String(idx + 1);
+    b.setAttribute("aria-label", `Reel ${ROMANS[idx] || idx + 1}`);
     b.addEventListener("click", () => goTo(idx));
-    dotsNav.appendChild(b);
+    reelNav.appendChild(b);
     return b;
   });
 
   function goTo(idx) {
     if (idx < 0 || idx >= scenes.length) return;
     current = idx;
-    if (idx > maxVisited) maxVisited = idx;
-
     scenes.forEach((s, i) => s.classList.toggle("active", i === idx));
-    dots.forEach((d, i) => {
-      d.classList.toggle("active", i === idx);
-      d.classList.toggle("visited", i < maxVisited && i !== idx);
-    });
+    reelLinks.forEach((b, i) => b.classList.toggle("active", i === idx));
 
-    bottomChrome.classList.toggle("hidden", idx === 0);
+    bottomBar.classList.toggle("hidden", idx === 0);
     navPrev.disabled = idx === 0;
     navNext.disabled = idx === scenes.length - 1;
-    navNext.textContent = idx === scenes.length - 2 ? "One last thing →" : "Continue →";
+    navNext.textContent = idx === scenes.length - 2 ? "end slate →" : "next →";
 
-    if (window.VoidScene) window.VoidScene.setActive(idx === 3);
-    if (window.BloomScene) window.BloomScene.setActive(idx === 4);
-    if (window.AsciiScene) window.AsciiScene.setActive(idx === 5);
-
-    if (idx === 4 && window.BloomScene) {
-      // keep hands waiting gently on first visit; replay button triggers anytime
-    }
+    if (window.VoidScene) window.VoidScene.setActive(idx === 2);
+    if (window.BloomScene) window.BloomScene.setActive(idx === 3);
+    if (window.AsciiScene) window.AsciiScene.setActive(idx === 4);
   }
 
   document.getElementById("btn-begin").addEventListener("click", () => goTo(1));
@@ -56,11 +46,6 @@
   navNext.addEventListener("click", () => goTo(current + 1));
   document.getElementById("btn-replay-all").addEventListener("click", () => goTo(0));
 
-  document.getElementById("whisper-btn").addEventListener("click", () => {
-    document.getElementById("whisper-panel").classList.toggle("open");
-  });
-
-  // Keyboard navigation
   window.addEventListener("keydown", (e) => {
     if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
     if (window.VoidScene && window.VoidScene.isModalOpen()) {
@@ -71,275 +56,247 @@
     if (e.key === "ArrowLeft") goTo(current - 1);
   });
 
-  // Hydrate text content from SITE_CONFIG
+  function fmtTime(sec) {
+    if (!Number.isFinite(sec)) return "--:--";
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+
   function hydrate() {
     const c = window.SITE_CONFIG;
-    document.title = `For ${c.recipientName}`;
-    document.getElementById("brand-mark").textContent = `for ${(c.recipientName || "you").split(" ")[0].toLowerCase()}`;
+    document.title = c.recipientName || "Harnoor Kaur";
+    document.getElementById("brand-mark").textContent = (c.recipientName || "HARNOOR KAUR").toUpperCase();
 
-    // Intro
-    document.getElementById("intro-eyebrow").textContent = c.intro.eyebrow;
-    document.getElementById("intro-name").textContent = c.recipientName;
-    document.getElementById("intro-subtitle").textContent = c.intro.subtitle;
-    document.getElementById("btn-begin").textContent = c.intro.buttonText;
+    // Intro title (italicize last word for editorial typography)
+    const parts = (c.recipientName || "Harnoor Kaur").trim().split(/\s+/);
+    const last = parts.pop();
+    const nameEl = document.getElementById("intro-name");
+    nameEl.innerHTML = `${parts.join(" ")} <em>${last}</em>`;
+    document.getElementById("intro-slate").textContent = c.intro.slate || "REEL 01";
+    document.getElementById("intro-date").textContent = c.dateLabel || "";
+    document.getElementById("intro-subtitle").textContent = c.intro.subtitle || "";
+    document.getElementById("btn-begin").textContent = `${c.intro.buttonText || "Enter"} →`;
 
-    // Note 1
-    document.getElementById("note1-eyebrow").textContent = c.noteOne.eyebrow;
-    document.getElementById("note1-title").textContent = c.noteOne.title;
-    const n1 = document.getElementById("note1-body");
-    n1.innerHTML = "";
-    (c.noteOne.body || []).forEach((line) => {
+    // Editorial Notes Grid
+    const grid = document.getElementById("notes-grid");
+    grid.innerHTML = "";
+    (c.notes || []).forEach((n) => {
+      const row = document.createElement("article");
+      row.className = "note-row";
+
+      const meta = document.createElement("div");
+      meta.className = "note-meta";
+      meta.innerHTML = `<span class="micro-label warm">NOTE ${n.index}</span><span class="micro-label">${n.label || ""}</span>`;
+
+      const body = document.createElement("div");
       const p = document.createElement("p");
-      p.textContent = line;
-      n1.appendChild(p);
-    });
-    document.getElementById("note1-footer").textContent = c.noteOne.footer;
+      p.className = "note-copy";
+      p.textContent = n.text || "";
+      body.appendChild(p);
 
-    // Note 2
-    document.getElementById("note2-eyebrow").textContent = c.noteTwo.eyebrow;
-    document.getElementById("note2-title").textContent = c.noteTwo.title;
-    const n2 = document.getElementById("note2-body");
-    n2.innerHTML = "";
-    (c.noteTwo.body || []).forEach((line) => {
-      const p = document.createElement("p");
-      p.textContent = line;
-      n2.appendChild(p);
+      if (n.whisperText) {
+        const trigger = document.createElement("button");
+        trigger.type = "button";
+        trigger.className = "text-control note-whisper-trigger";
+        trigger.textContent = n.whisperLabel || "one more line";
+
+        const panel = document.createElement("div");
+        panel.className = "note-whisper";
+        const wp = document.createElement("p");
+        wp.textContent = n.whisperText;
+        panel.appendChild(wp);
+
+        trigger.addEventListener("click", () => panel.classList.toggle("open"));
+        body.appendChild(trigger);
+        body.appendChild(panel);
+      }
+
+      row.appendChild(meta);
+      row.appendChild(body);
+      grid.appendChild(row);
     });
-    document.getElementById("whisper-btn").textContent = c.noteTwo.whisperLabel;
-    document.getElementById("whisper-text").textContent = c.noteTwo.whisperText;
 
     // Closing Scene
     const cl = c.closingScene;
-    document.getElementById("final-eyebrow").textContent = cl.eyebrow;
-    document.getElementById("final-title").textContent = cl.title;
-    document.getElementById("closing-message").textContent = cl.closingMessage;
+    document.getElementById("final-label").textContent = `VI / ${cl.label || "FOR TODAY"}`;
+    document.getElementById("final-title").textContent = cl.title || "";
+    document.getElementById("closing-message").textContent = cl.closingMessage || "";
     document.getElementById("closing-sign").textContent = c.senderName || c.dateLabel || "";
 
-    // Day-pacing tabs
-    const tabsWrap = document.getElementById("moment-tabs");
-    const mTime = document.getElementById("moment-time");
-    const mText = document.getElementById("moment-text");
-    tabsWrap.innerHTML = "";
-    const moments = cl.moments || [];
-    const selectMoment = (i) => {
-      Array.from(tabsWrap.children).forEach((btn, bi) => btn.classList.toggle("active", bi === i));
-      if (moments[i]) {
-        mTime.textContent = moments[i].time;
-        mText.textContent = moments[i].text;
-      }
-    };
-    moments.forEach((m, i) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "moment-tab" + (i === 0 ? " active" : "");
-      btn.textContent = m.label;
-      btn.addEventListener("click", () => selectMoment(i));
-      tabsWrap.appendChild(btn);
+    const dayGrid = document.getElementById("day-grid");
+    dayGrid.innerHTML = "";
+    (cl.moments || []).forEach((m) => {
+      const col = document.createElement("div");
+      col.className = "day-col";
+      col.innerHTML = `
+        <div class="day-head"><span>${m.label}</span><span>${m.time || ""}</span></div>
+        <p class="day-text"></p>`;
+      col.querySelector(".day-text").textContent = m.text || "";
+      dayGrid.appendChild(col);
     });
-    selectMoment(0);
 
-    // Optional song link
     const songLink = document.getElementById("song-link");
-    const songLinkText = document.getElementById("song-link-text");
-    if (cl.song && cl.song.enabled && cl.song.url) {
+    if (cl.song && cl.song.url) {
       songLink.href = cl.song.url;
-      songLinkText.textContent = `${cl.song.title}${cl.song.artist ? " · " + cl.song.artist : ""}`;
+      songLink.textContent = `♪ ${cl.song.title || "listen"}`;
       songLink.style.display = "inline-flex";
     } else {
       songLink.style.display = "none";
     }
 
-    // Voice note player
-    setupVoiceNote(cl.voiceNote);
+    setupTape(cl.voiceNote);
   }
 
-  // -------------------------------------------------------------------------
-  // Voice Note Player (graceful placeholder if audio/voice-note.mp3 absent)
-  // -------------------------------------------------------------------------
-  const voiceCard = document.getElementById("voice-card");
-  const voiceBtn = document.getElementById("voice-play-btn");
-  const voiceTitle = document.getElementById("voice-title");
-  const voiceSub = document.getElementById("voice-sub");
-  const voiceProg = document.getElementById("voice-progress");
-  const voiceFill = document.getElementById("voice-progress-fill");
-  const voicePlaceholder = document.getElementById("voice-placeholder");
-  const voiceAudio = document.getElementById("voice-audio");
+  // Minimal Tape Player
+  const vAudio = document.getElementById("voice-audio");
+  const vBtn = document.getElementById("voice-play-btn");
+  const vTitle = document.getElementById("voice-title");
+  const vSub = document.getElementById("voice-sub");
+  const vTrack = document.getElementById("voice-progress");
+  const vFill = document.getElementById("voice-progress-fill");
+  const vTime = document.getElementById("voice-time");
 
-  function setupVoiceNote(vn) {
-    voiceTitle.textContent = vn.title || "Voice note";
-    voiceSub.textContent = vn.durationHint || "";
-    voicePlaceholder.textContent = vn.placeholderText || "";
-
+  function setupTape(vn) {
+    vTitle.textContent = vn.title || "voice note";
     if (!vn.url) {
-      voiceBtn.disabled = true;
-      voicePlaceholder.style.display = "block";
+      vBtn.disabled = true;
+      vSub.textContent = vn.emptyText || "no recording attached yet";
+      vTime.textContent = "--:--";
       return;
     }
-    voiceAudio.src = vn.url;
-    voiceAudio.onerror = () => {
-      voiceBtn.disabled = true;
-      voicePlaceholder.style.display = "block";
+    vSub.textContent = vn.durationHint || "";
+    vAudio.src = vn.url;
+    vAudio.onloadedmetadata = () => {
+      vBtn.disabled = false;
+      vTime.textContent = `00:00 / ${fmtTime(vAudio.duration)}`;
     };
-    voiceAudio.oncanplay = () => {
-      voiceBtn.disabled = false;
-      voicePlaceholder.style.display = "none";
+    vAudio.onerror = () => {
+      vBtn.disabled = true;
+      vSub.textContent = vn.emptyText || "no recording attached yet";
+      vTime.textContent = "--:--";
     };
   }
 
-  voiceBtn.addEventListener("click", () => {
-    if (voiceAudio.paused) {
-      voiceAudio.play().then(() => {
-        voiceBtn.textContent = "❚❚";
-        voiceCard.classList.add("playing");
-      }).catch(() => {
-        voiceBtn.disabled = true;
-        voicePlaceholder.style.display = "block";
-      });
+  vBtn.addEventListener("click", () => {
+    if (vAudio.paused) {
+      vAudio.play().then(() => { vBtn.textContent = "❚❚"; }).catch(() => {});
     } else {
-      voiceAudio.pause();
-      voiceBtn.textContent = "▶";
-      voiceCard.classList.remove("playing");
+      vAudio.pause();
+      vBtn.textContent = "▶";
     }
   });
-  voiceAudio.addEventListener("timeupdate", () => {
-    if (!voiceAudio.duration) return;
-    voiceFill.style.width = `${(voiceAudio.currentTime / voiceAudio.duration) * 100}%`;
+  vAudio.addEventListener("timeupdate", () => {
+    if (!vAudio.duration) return;
+    vFill.style.width = `${(vAudio.currentTime / vAudio.duration) * 100}%`;
+    vTime.textContent = `${fmtTime(vAudio.currentTime)} / ${fmtTime(vAudio.duration)}`;
   });
-  voiceAudio.addEventListener("ended", () => {
-    voiceBtn.textContent = "▶";
-    voiceCard.classList.remove("playing");
-    voiceFill.style.width = "0%";
+  vAudio.addEventListener("ended", () => {
+    vBtn.textContent = "▶";
+    vFill.style.width = "0%";
   });
-  voiceProg.addEventListener("click", (e) => {
-    if (!voiceAudio.duration) return;
-    const rect = voiceProg.getBoundingClientRect();
-    voiceAudio.currentTime = ((e.clientX - rect.left) / rect.width) * voiceAudio.duration;
+  vTrack.addEventListener("click", (e) => {
+    if (!vAudio.duration) return;
+    const r = vTrack.getBoundingClientRect();
+    vAudio.currentTime = ((e.clientX - r.left) / r.width) * vAudio.duration;
   });
 
-  // -------------------------------------------------------------------------
-  // Soft Web Audio Ambient Drone (off by default — starts only on user tap)
-  // -------------------------------------------------------------------------
-  let audioCtx = null;
-  let masterGain = null;
-  let soundOn = false;
-
-  function toggleSound() {
-    if (!audioCtx) {
+  // Soft Ambient Tape Pad (off by default)
+  let ac = null, mg = null, on = false;
+  soundBtn.addEventListener("click", () => {
+    if (!ac) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
-      audioCtx = new AC();
-      masterGain = audioCtx.createGain();
-      masterGain.gain.value = 0;
-
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.value = 520;
-      filter.connect(masterGain);
-      masterGain.connect(audioCtx.destination);
-
-      // Gentle warm fifth + maj9 pad
-      [130.81, 196.0, 246.94, 293.66].forEach((freq, i) => {
-        const osc = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
+      ac = new AC();
+      mg = ac.createGain();
+      mg.gain.value = 0;
+      const lp = ac.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.value = 420;
+      lp.connect(mg);
+      mg.connect(ac.destination);
+      [110, 164.81, 220, 246.94].forEach((f, i) => {
+        const osc = ac.createOscillator();
+        const g = ac.createGain();
         osc.type = i % 2 === 0 ? "sine" : "triangle";
-        osc.frequency.value = freq;
-        g.gain.value = 0.08 / (i + 1);
+        osc.frequency.value = f;
+        g.gain.value = 0.075 / (i + 1);
         osc.connect(g);
-        g.connect(filter);
+        g.connect(lp);
         osc.start();
       });
     }
+    if (ac.state === "suspended") ac.resume();
+    on = !on;
+    mg.gain.setTargetAtTime(on ? 0.14 : 0, ac.currentTime, 0.4);
+    soundBtn.textContent = on ? "SOUND ON" : "SOUND OFF";
+    soundBtn.classList.toggle("on", on);
+  });
 
-    if (audioCtx.state === "suspended") audioCtx.resume();
-    soundOn = !soundOn;
-    masterGain.gain.setTargetAtTime(soundOn ? 0.14 : 0, audioCtx.currentTime, 0.35);
-    soundBtn.classList.toggle("sound-on", soundOn);
-    soundIcon.innerHTML = soundOn
-      ? '<path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>'
-      : '<path d="M11 5L6 9H2v6h4l5 4V5z"></path><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
-  }
-  soundBtn.addEventListener("click", toggleSound);
-
-  // -------------------------------------------------------------------------
-  // Hidden Customize Studio (?customize=1) — completely invisible to her
-  // -------------------------------------------------------------------------
-  const params = new URLSearchParams(window.location.search);
-  if (params.get("customize") === "1") {
+  // Hidden ?customize=1 editor
+  if (new URLSearchParams(window.location.search).get("customize") === "1") {
     document.body.classList.add("customize-mode");
     const drawer = document.getElementById("customize-drawer");
     const body = document.getElementById("drawer-body");
-
     const fields = [
-      { key: "recipientName", label: "Recipient Name", type: "input" },
-      { key: "senderName", label: "Sign-off / Your Name", type: "input" },
-      { key: "intro.subtitle", label: "Intro Line", type: "textarea" },
-      { key: "noteOne.title", label: "Note 1 Title", type: "input" },
-      { key: "noteOne.body.0", label: "Note 1 Paragraph 1", type: "textarea" },
-      { key: "noteOne.body.1", label: "Note 1 Paragraph 2", type: "textarea" },
-      { key: "noteTwo.body.0", label: "Note 2 Body", type: "textarea" },
-      { key: "noteTwo.whisperText", label: "Note 2 Whisper (Hidden Note)", type: "textarea" },
-      { key: "bloomScene.headline", label: "Bouquet Headline", type: "input" },
-      { key: "bloomScene.message", label: "Bouquet Message", type: "textarea" },
-      { key: "asciiScene.words", label: "ASCII Portrait Words", type: "input" },
-      { key: "closingScene.song.url", label: "Song Link URL (Spotify/YouTube)", type: "input" },
-      { key: "closingScene.closingMessage", label: "Closing Message", type: "textarea" },
+      { key: "recipientName", label: "recipient name", type: "input" },
+      { key: "senderName", label: "sign-off", type: "input" },
+      { key: "intro.subtitle", label: "opening line", type: "textarea" },
+      { key: "notes.0.text", label: "note 01", type: "textarea" },
+      { key: "notes.1.text", label: "note 02", type: "textarea" },
+      { key: "notes.1.whisperText", label: "hidden whisper", type: "textarea" },
+      { key: "bloomScene.message", label: "flowers caption", type: "textarea" },
+      { key: "asciiScene.words", label: "word-art text", type: "input" },
+      { key: "closingScene.song.url", label: "song link url", type: "input" },
+      { key: "closingScene.voiceNote.url", label: "voice note url", type: "input" },
+      { key: "closingScene.closingMessage", label: "closing line", type: "textarea" },
     ];
-
-    function getPath(obj, path) {
-      return path.split(".").reduce((acc, k) => (acc ? acc[k] : ""), obj);
-    }
-    function setPath(obj, path, val) {
-      const parts = path.split(".");
-      const last = parts.pop();
-      const target = parts.reduce((acc, k) => acc[k], obj);
-      if (target) target[last] = val;
-    }
-
+    const getP = (o, p) => p.split(".").reduce((a, k) => (a ? a[k] : ""), o);
+    const setP = (o, p, v) => {
+      const ks = p.split(".");
+      const last = ks.pop();
+      const t = ks.reduce((a, k) => a[k], o);
+      if (t) t[last] = v;
+    };
     const inputs = {};
     fields.forEach((f) => {
-      const wrap = document.createElement("div");
-      wrap.className = "drawer-field";
-      const lbl = document.createElement("label");
-      lbl.textContent = f.label;
+      const w = document.createElement("div");
+      w.className = "drawer-field";
+      const l = document.createElement("label");
+      l.textContent = f.label;
       const el = document.createElement(f.type === "textarea" ? "textarea" : "input");
       if (f.type === "textarea") el.rows = 3;
-      el.value = getPath(window.SITE_CONFIG, f.key) || "";
-      wrap.appendChild(lbl);
-      wrap.appendChild(el);
-      body.appendChild(wrap);
+      el.value = getP(window.SITE_CONFIG, f.key) || "";
+      w.appendChild(l);
+      w.appendChild(el);
+      body.appendChild(w);
       inputs[f.key] = el;
     });
-
     (window.SITE_CONFIG.voidScene.memories || []).forEach((m, i) => {
-      const wrap = document.createElement("div");
-      wrap.className = "drawer-field";
-      wrap.innerHTML = `<label>Void Frame ${i + 1} Message (${m.title})</label>`;
+      const w = document.createElement("div");
+      w.className = "drawer-field";
+      w.innerHTML = `<label>frame ${m.frame} (${m.title})</label>`;
       const el = document.createElement("textarea");
       el.rows = 2;
       el.value = m.message || "";
-      wrap.appendChild(el);
-      body.appendChild(wrap);
-      inputs[`mem_${i}`] = el;
+      w.appendChild(el);
+      body.appendChild(w);
+      inputs[`m_${i}`] = el;
     });
-
-    const applyEdits = () => {
-      fields.forEach((f) => setPath(window.SITE_CONFIG, f.key, inputs[f.key].value));
-      (window.SITE_CONFIG.voidScene.memories || []).forEach((m, i) => {
-        m.message = inputs[`mem_${i}`].value;
-      });
+    const apply = () => {
+      fields.forEach((f) => setP(window.SITE_CONFIG, f.key, inputs[f.key].value));
+      (window.SITE_CONFIG.voidScene.memories || []).forEach((m, i) => { m.message = inputs[`m_${i}`].value; });
       hydrate();
       if (window.VoidScene) window.VoidScene.refresh();
       if (window.BloomScene) window.BloomScene.refresh();
       if (window.AsciiScene) window.AsciiScene.refresh();
     };
-
     document.getElementById("customize-fab").addEventListener("click", () => drawer.classList.add("open"));
     document.getElementById("drawer-close").addEventListener("click", () => drawer.classList.remove("open"));
-    document.getElementById("drawer-apply").addEventListener("click", applyEdits);
+    document.getElementById("drawer-apply").addEventListener("click", apply);
     document.getElementById("drawer-download").addEventListener("click", () => {
-      applyEdits();
-      const content = `window.SITE_CONFIG = ${JSON.stringify(window.SITE_CONFIG, null, 2)};\n`;
-      const blob = new Blob([content], { type: "text/javascript" });
+      apply();
+      const blob = new Blob([`window.SITE_CONFIG = ${JSON.stringify(window.SITE_CONFIG, null, 2)};\n`], { type: "text/javascript" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = "config.js";
@@ -347,7 +304,6 @@
     });
   }
 
-  // Boot everything cleanly
   hydrate();
   if (window.VoidScene) window.VoidScene.init();
   if (window.BloomScene) window.BloomScene.init();
