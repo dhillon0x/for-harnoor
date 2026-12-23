@@ -313,7 +313,7 @@
 
   function applyConfig() {
     const cfg = window.SITE_CONFIG.bloomScene;
-    document.getElementById("bloom-label").textContent = `IV / ${cfg.label || "FLOWERS"}`;
+    document.getElementById("bloom-label").textContent = cfg.label || "flowers for you";
     document.getElementById("bloom-prompt").textContent = cfg.prompt || "tap to open";
     headlineEl.textContent = cfg.headline || "";
     msgText.textContent = cfg.message || "";
