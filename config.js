@@ -16,7 +16,7 @@ window.SITE_CONFIG = {
   intro: {
     slate: "REEL 01 — FOR HARNOOR",
     backdropImage: "photos/p14.jpg",
-    subtitle: "couldn't call or give you anything in person today. so i built this instead.",
+    subtitle: "couldn't give you anything in person today. so i built this instead.",
     buttonText: "Enter",
   },
 
@@ -24,12 +24,12 @@ window.SITE_CONFIG = {
     {
       index: "01",
       label: "note one",
-      text: "no video call today, nothing i could hand you across a table. take five quiet minutes with this — there's nothing you have to reply to.",
+      text: "nothing i could hand you across a table. take five quiet minutes with this — there's nothing you have to reply to.",
     },
     {
       index: "02",
       label: "note two",
-      text: "it's honestly always the ordinary parts that stay with me. the calls that run past when we meant to sleep, the jokes nobody else gets, how a heavy day feels lighter five minutes into talking to you.",
+      text: "it's honestly always the ordinary parts that stay with me. the calls that run past when we meant to sleep, the jokes nobody else gets, how a heavy day feels lighter just by hearing your voice or just by looking at you.",
       whisperLabel: "one more line",
       whisperText: "i just hope today feels calm and good to you.",
     },
@@ -44,6 +44,8 @@ window.SITE_CONFIG = {
   voidScene: {
     label: "THE ARCHIVE",
     hint: "drag to look around · tap a print",
+    backgroundImage: "photos/p05.jpg",
+    bottomQuote: "i didn't believe that i would be so attached to you that whenever i look into your eyes, i just see you standing next to me.",
     memories: [
       { id: 1,  frame: "01A", title: "Garden",    date: "roll 01", type: "image", src: "photos/p13.jpg", featured: true,  message: "" },
       { id: 2,  frame: "02A", title: "Blue",      date: "roll 01", type: "image", src: "photos/p12.jpg", featured: true,  message: "" },
@@ -94,6 +96,6 @@ window.SITE_CONFIG = {
       durationHint: "recorded when it was quiet",
       emptyText: "not recorded yet",
     },
-    closingMessage: "happy birthday, harnoor. really glad you're in my life.",
+    closingMessage: "happy birthday, harnoor kaur. this is the best year for me that i met you.",
   },
 };
