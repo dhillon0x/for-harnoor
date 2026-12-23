@@ -27,7 +27,7 @@
     <!-- ==================== REEL 0: OPENING TITLE SLATE ==================== -->
     <section class="scene active" id="scene-intro" data-scene="0">
       <div class="intro-backdrop-photo" aria-hidden="true">
-        <img src="assets/memory-03-rose.jpg" alt="" />
+        <img id="intro-backdrop-img" src="photos/p14.jpg" alt="" />
       </div>
       <div class="intro-slate">
         <div class="intro-meta">
@@ -54,7 +54,10 @@
 
       <div class="void-corner">
         <span class="micro-label warm" id="void-label">III / THE ARCHIVE</span>
-        <span class="micro-label" id="void-hint">drag to look around · tap a print</span>
+        <div class="void-corner-right">
+          <span class="micro-label void-hint-inline" id="void-hint">drag to look around · tap a print</span>
+          <button class="text-control" id="btn-open-roll" type="button" style="pointer-events:auto;color:var(--tungsten)">full roll</button>
+        </div>
       </div>
 
       <div class="void-stage" id="void-stage">
@@ -66,11 +69,26 @@
         <img src="assets/observer-silhouette.jpg" alt="" />
       </div>
 
-      <!-- Sharp Exhibition Plate Modal -->
+      <!-- Full Contact Sheet Drawer/Overlay (All 16 photos + 3 video clips) -->
+      <div class="roll-overlay" id="roll-overlay" role="dialog" aria-modal="true" aria-label="Full archive roll">
+        <div class="roll-header">
+          <span class="micro-label warm" id="roll-count">FULL ROLL</span>
+          <button class="hairline-action" id="roll-close" type="button" style="font-size:10px;padding:3px 0 4px">back to void</button>
+        </div>
+        <div class="roll-scroll" id="roll-scroll">
+          <div class="roll-section-label micro-label">still frames</div>
+          <div class="roll-grid" id="roll-photo-grid"></div>
+          <div class="roll-section-label micro-label" style="margin-top:34px">moving clips</div>
+          <div class="roll-video-grid" id="roll-video-grid"></div>
+        </div>
+      </div>
+
+      <!-- Sharp Exhibition Plate Modal (supports images & videos) -->
       <div class="exhibition-modal" id="exhibition-modal" role="dialog" aria-modal="true" aria-labelledby="plate-title">
         <div class="plate-layout">
-          <div class="plate-photo">
+          <div class="plate-photo" id="plate-media-wrap">
             <img id="plate-img" src="" alt="" />
+            <video id="plate-video" controls playsinline preload="metadata" style="display:none"></video>
           </div>
           <div class="plate-info">
             <div class="plate-kicker">
@@ -81,6 +99,7 @@
             <p class="plate-message" id="plate-message"></p>
             <div class="plate-nav">
               <button class="text-control" id="plate-prev" type="button">← prev</button>
+              <button class="text-control" id="plate-rotate" type="button" style="display:none">rotate 90°</button>
               <button class="hairline-action" id="plate-close" type="button" style="font-size:10px;padding:3px 0 4px">close</button>
               <button class="text-control" id="plate-next" type="button">next →</button>
             </div>
